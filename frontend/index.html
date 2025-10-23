@@ -1,0 +1,4978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecruitConnect - Professional WhatsApp Automation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Professional Dark Theme */
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-glass: rgba(30, 41, 59, 0.85);
+            --bg-glass-light: rgba(30, 41, 59, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --accent-primary: #3b82f6;
+            --accent-primary-hover: #2563eb;
+            --accent-success: #10b981;
+            --accent-success-hover: #059669;
+            --accent-warning: #f59e0b;
+            --accent-warning-hover: #d97706;
+            --accent-danger: #ef4444;
+            --accent-danger-hover: #dc2626;
+            --accent-info: #06b6d4;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-orange: #f97316;
+            --accent-indigo: #6366f1;
+            --accent-whatsapp: #25D366;
+            --border-color: #475569;
+            --border-light: #64748b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+            --blur: blur(12px);
+            --transition: all 0.3s ease;
+            
+            /* Status Colors */
+            --status-available: #10b981;
+            --status-not-available: #ef4444;
+            --status-not-answering: #f59e0b;
+            --status-reschedule: #8b5cf6;
+            --status-no-reply: #64748b;
+            --status-skipped: #6366f1;
+            --status-completed: #06b6d4;
+            --status-whatsapp-not-available: #ec4899;
+            
+            /* Message Status Colors */
+            --status-message-sent: #10b981;
+            --status-not-sent: #ef4444;
+            --status-skipped: #6366f1;
+            --status-whatsapp-not-available: #ec4899;
+            --status-not-valid: #f97316;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --bg-glass: rgba(248, 250, 252, 0.9);
+            --bg-glass-light: rgba(248, 250, 252, 0.8);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --border-light: #cbd5e1;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.15);
+            
+            /* Status Colors */
+            --status-available: #10b981;
+            --status-not-available: #ef4444;
+            --status-not-answering: #f59e0b;
+            --status-reschedule: #8b5cf6;
+            --status-no-reply: #64748b;
+            --status-skipped: #6366f1;
+            --status-completed: #06b6d4;
+            --status-whatsapp-not-available: #ec4899;
+            
+            /* Message Status Colors */
+            --status-message-sent: #10b981;
+            --status-not-sent: #ef4444;
+            --status-skipped: #6366f1;
+            --status-whatsapp-not-available: #ec4899;
+            --status-not-valid: #f97316;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        /* Login Page Styles */
+       /* .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><path d="M300,200 C500,100 700,300 900,200 C1100,100 1000,400 800,500 C600,600 400,500 300,400 C200,300 100,300 300,200" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>') no-repeat center center;
+            background-size: cover;
+            animation: float 20s infinite linear;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-50px, -50px) rotate(360deg); }
+        }
+
+        .login-card {
+            background: var(--bg-glass);
+            backdrop-filter: var(--blur);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            position: relative;
+            z-index: 2;
+            animation: slideUp 0.6s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }*/
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+       /* .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        */
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-indigo));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+            transform: translateZ(20px);
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+        }
+
+        .logo-text h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-indigo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-text .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        /* Lamp Login Styles */
+        .radio-controls {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #121921;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8vmin;
+            flex-wrap: wrap;
+            padding: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .login-form {
+            background: rgba(18, 25, 33, 0.9);
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            min-width: 380px;
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid transparent;
+            box-shadow: 0 0 0px rgba(255, 255, 255, 0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .login-form.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: all;
+            border-color: var(--glow-color);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1),
+                0 0 30px var(--glow-color),
+                inset 0 0 15px rgba(255, 255, 255, 0.05);
+        }
+
+        .login-form h2 {
+            color: #fff;
+            font-size: 2rem;
+            margin: 0 0 2rem 0;
+            text-align: center;
+            text-shadow: 0 0 8px var(--glow-color);
+            width: 100%;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 1.5rem;
+            width: 100%;
+            text-align: left;
+        }
+
+        .login-form .form-group label {
+            display: block;
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 5px var(--glow-color);
+        }
+
+        .login-form .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .login-form .form-group input:focus {
+            outline: none;
+            border-color: var(--glow-color);
+            box-shadow: 0 0 10px var(--glow-color);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .login-form .form-group input::placeholder {
+            color: #666;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(
+                135deg,
+                var(--glow-color),
+                var(--glow-color-dark)
+            );
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 0.5rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3),
+                0 0 20px var(--glow-color);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .form-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .forgot-link {
+            color: #888;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .forgot-link:hover {
+            color: var(--glow-color);
+            text-shadow: 0 0 10px var(--glow-color);
+        }
+
+        .lamp {
+            display: none;
+            height: 40vmin;
+            overflow: visible !important;
+            min-width: 300px;
+        }
+
+        .cord {
+            stroke: var(--cord);
+        }
+
+        .cord--rig {
+            display: none;
+        }
+
+        .lamp__tongue {
+            fill: var(--tongue);
+        }
+
+        .lamp__hit {
+            cursor: pointer;
+            opacity: 0;
+        }
+
+        .lamp__feature {
+            fill: var(--feature);
+        }
+
+        .lamp__stroke {
+            stroke: var(--feature);
+        }
+
+        .lamp__mouth,
+        .lamp__light {
+            opacity: var(--on, 0);
+        }
+
+        .shade__opening {
+            fill: var(--opening);
+        }
+
+        .shade__opening-shade {
+            opacity: calc(1 - var(--on, 0));
+        }
+
+        .post__body {
+            fill: var(--post);
+        }
+
+        .base__top {
+            fill: var(--base-top);
+        }
+
+        .base__side {
+            fill: var(--base-side);
+        }
+
+        .top__body {
+            fill: var(--t-3);
+        }
+
+        /* Lamp CSS Variables */
+        :root {
+            --cord: hsl(210, 0%, calc((40 + (var(--on, 0) * 50)) * 1%));
+            --opening: hsl(
+                50,
+                calc((10 + (var(--on, 0) * 80)) * 1%),
+                calc((20 + (var(--on, 0) * 70)) * 1%)
+            );
+            --feature: #0a0a0a;
+            --accent: 210;
+            --tongue: #e06952;
+            --base-top: hsl(
+                var(--accent),
+                0%,
+                calc((40 + (var(--on, 0) * 40)) * 1%)
+            );
+            --base-side: hsl(
+                var(--accent),
+                0%,
+                calc((20 + (var(--on, 0) * 40)) * 1%)
+            );
+            --post: hsl(
+                var(--accent),
+                0%,
+                calc((20 + (var(--on, 0) * 40)) * 1%)
+            );
+            --b-1: hsla(
+                45,
+                calc((0 + (var(--on, 0) * 0)) * 1%),
+                calc((50 + (var(--on, 0) * 50)) * 1%),
+                0.85
+            );
+            --b-2: hsla(
+                45,
+                calc((0 + (var(--on, 0) * 0)) * 1%),
+                calc((20 + (var(--on, 0) * 30)) * 1%),
+                0.25
+            );
+            --b-3: hsla(
+                45,
+                calc((0 + (var(--on, 0) * 0)) * 1%),
+                calc((20 + (var(--on, 0) * 30)) * 1%),
+                0.5
+            );
+            --b-4: hsla(
+                45,
+                calc((0 + (var(--on, 0) * 0)) * 1%),
+                calc((20 + (var(--on, 0) * 30)) * 1%),
+                0.25
+            );
+            --l-1: hsla(
+                45,
+                calc((0 + (var(--on, 0) * 20)) * 1%),
+                calc((50 + (var(--on, 0) * 50)) * 1%),
+                0.85
+            );
+            --l-2: hsla(
+                45,
+                calc((0 + (var(--on, 0) * 20)) * 1%),
+                calc((50 + (var(--on, 0) * 50)) * 1%),
+                0.85
+            );
+            --shade-hue: 320;
+            --t-1: hsl(
+                var(--shade-hue),
+                calc((0 + (var(--on, 0) * 20)) * 1%),
+                calc((30 + (var(--on, 0) * 60)) * 1%)
+            );
+            --t-2: hsl(
+                var(--shade-hue),
+                calc((0 + (var(--on, 0) * 20)) * 1%),
+                calc((20 + (var(--on, 0) * 35)) * 1%)
+            );
+            --t-3: hsl(
+                var(--shade-hue),
+                calc((0 + (var(--on, 0) * 20)) * 1%),
+                calc((10 + (var(--on, 0) * 20)) * 1%)
+            );
+            --glow-color: hsl(320, 40%, 45%);
+            --glow-color-dark: hsl(320, 40%, 35%);
+        }
+
+        /* Responsive design for mobile */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                gap: 4vmin;
+            }
+            
+            .login-form {
+                min-width: 320px;
+                padding: 2rem 1.5rem;
+            }
+            
+            .lamp {
+                height: 30vmin;
+            }
+        }
+        /********/
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--bg-glass-light);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            backdrop-filter: var(--blur);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+            background: var(--bg-glass);
+            transform: translateY(-2px);
+        }
+
+        .form-input:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+       /* .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-indigo));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }*/
+
+        .btn-block {
+            width: 100%;
+        }
+
+       /* .login-footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }*/
+
+        /* Dashboard Styles */
+        .dashboard-container {
+            display: none;
+            min-height: 100vh;
+            background: var(--bg-primary);
+        }
+
+        .header {
+            background: var(--bg-glass);
+            backdrop-filter: var(--blur);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .main-content {
+            display: flex;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            height: calc(100vh - 80px);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            width: 70px;
+            background: var(--bg-glass);
+            backdrop-filter: var(--blur);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            overflow: hidden;
+            z-index: 90;
+        }
+
+        .sidebar-nav.expanded {
+            width: 280px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--bg-tertiary);
+            color: var(--accent-primary);
+            border-left-color: var(--accent-primary);
+        }
+
+        .nav-item i {
+            width: 24px;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .nav-text {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-nav.expanded .nav-text {
+            opacity: 1;
+        }
+
+        /* Main Dashboard Area */
+        .dashboard-area {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 350px;
+            background: var(--bg-glass);
+            backdrop-filter: var(--blur);
+            padding: 2rem;
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            transition: var(--transition);
+        }
+
+        .dashboard-main {
+            flex: 1;
+            min-width: 0;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-title i {
+            color: var(--accent-primary);
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-glass);
+            backdrop-filter: var(--blur);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-success));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px) translateZ(10px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Automation Status */
+        .automation-status {
+            background: var(--bg-glass);
+            backdrop-filter: var(--blur);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .automation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .automation-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .automation-progress {
+            margin-bottom: 1rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-success));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .automation-controls {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .automation-controls .btn {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* Candidates Section */
+        .candidates-section {
+            background: var(--bg-glass);
+            backdrop-filter: var(--blur);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+
+        .candidates-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .candidates-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* Group Controls */
+        .group-controls {
+            background: var(--bg-tertiary);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .group-selection {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .group-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .group-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        /* Candidates List */
+        .candidates-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .candidate-group {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .group-header {
+            background: var(--bg-tertiary);
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .group-header:hover {
+            background: var(--border-color);
+        }
+
+        .group-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .group-count {
+            background: var(--accent-primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .group-candidates {
+            display: none;
+            background: var(--bg-secondary);
+        }
+
+        .group-candidates.expanded {
+            display: block;
+        }
+
+        /* Table Styles */
+        .candidates-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .candidates-table th {
+            background: var(--bg-tertiary);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .candidates-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        .candidate-row {
+            transition: var(--transition);
+        }
+
+        .candidate-row:hover {
+            background: var(--bg-tertiary);
+        }
+
+        /* Enhanced Status Dropdown */
+        .status-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .status-dropdown-toggle {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            min-width: 140px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            color: white;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .status-dropdown-toggle i {
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+        .status-dropdown-toggle.open i {
+            transform: rotate(180deg);
+        }
+
+        .status-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+            margin-top: 0.25rem;
+        }
+
+        .status-dropdown-menu.show {
+            display: block;
+            animation: dropdownFade 0.2s ease;
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .status-option {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .status-option:last-child {
+            border-bottom: none;
+        }
+
+        .status-option:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .status-option i {
+            width: 16px;
+            text-align: center;
+        }
+
+        /* Status Colors */
+        .status-available {
+            background: var(--status-available);
+            border-color: #0d9c6d;
+        }
+
+        .status-not-available {
+            background: var(--status-not-available);
+            border-color: #dc2626;
+        }
+
+        .status-not-answering {
+            background: var(--status-not-answering);
+            border-color: #d97706;
+            color: #1f2937;
+        }
+
+        .status-reschedule {
+            background: var(--status-reschedule);
+            border-color: #7c3aed;
+        }
+
+        .status-no-reply {
+            background: var(--status-no-reply);
+            border-color: #475569;
+        }
+
+        .status-skipped {
+            background: var(--status-skipped);
+            border-color: #4f46e5;
+        }
+
+        .status-completed {
+            background: var(--status-completed);
+            border-color: #0891b2;
+        }
+
+        .status-whatsapp-not-available {
+            background: var(--status-whatsapp-not-available);
+            border-color: #db2777;
+        }
+
+        /* Enhanced Message Status Badges */
+        .message-status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+            color: white;
+            border: 1px solid transparent;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .message-status-not-valid { 
+            background: var(--status-not-valid) !important; 
+            border-color: #fb923c;
+        }
+        .message-status-not-sent { 
+            background: var(--status-not-sent) !important; 
+            border-color: #dc2626;
+        }
+        .message-status-message_sent { 
+            background: var(--status-message-sent) !important; 
+            border-color: #34d399;
+        }
+        .message-status-skipped { 
+            background: var(--status-skipped) !important; 
+            border-color: #818cf8;
+        }
+        .message-status-whatsapp_not_available { 
+            background: var(--status-whatsapp-not-available) !important; 
+            border-color: #f472b6;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-success {
+            background: var(--accent-success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--accent-warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--accent-danger);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Notes Cell */
+        .notes-cell {
+            max-width: 200px;
+        }
+
+        .notes-content {
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 4px;
+            background: var(--bg-tertiary);
+            transition: var(--transition);
+        }
+
+        .notes-content:hover {
+            background: var(--border-color);
+        }
+
+        /* Template Preview Enhancement */
+        .template-preview {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            margin: 1rem 0;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .template-preview-header {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* WhatsApp Setup Section */
+        .whatsapp-setup {
+            background: var(--bg-glass);
+            backdrop-filter: var(--blur);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .whatsapp-setup-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .whatsapp-api-config {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .whatsapp-api-config.active {
+            display: block;
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            background: var(--bg-glass);
+            backdrop-filter: var(--blur);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .admin-tabs {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .admin-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .admin-tab.active {
+            color: var(--accent-primary);
+            border-bottom-color: var(--accent-primary);
+            background: var(--bg-secondary);
+        }
+
+        .admin-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+        }
+
+        .admin-tab-content {
+            padding: 1.5rem;
+        }
+
+        .user-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .user-card {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .user-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .user-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .user-role-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .role-admin { background: var(--accent-primary); color: white; }
+        .role-user { background: var(--text-muted); color: white; }
+
+        .activity-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .activity-login { background: var(--accent-success); }
+        .activity-upload { background: var(--accent-info); }
+        .activity-automation { background: var(--accent-primary); }
+        .activity-message { background: var(--accent-warning); }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-user {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-action {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .activity-time {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Help Section */
+        .help-section {
+            background: var(--bg-glass);
+            backdrop-filter: var(--blur);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .help-section.active {
+            display: block;
+        }
+
+        .help-content {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .help-step {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .help-step:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .help-step-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .help-step-title i {
+            color: var(--accent-primary);
+            width: 24px;
+            text-align: center;
+        }
+
+        .help-step-content {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .help-step-content ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .help-step-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-glass);
+            backdrop-filter: var(--blur);
+            border-radius: var(--radius);
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            animation: modalSlideIn 0.3s ease;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+            background: var(--bg-tertiary);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--border-color);
+            transform: rotate(15deg);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 300px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .dashboard-main {
+                padding: 1rem;
+            }
+            
+            .candidates-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .group-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .automation-controls {
+                flex-direction: column;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 1.5rem;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* Animation for elements */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Shimmer effect for loading */
+        .shimmer {
+            background: linear-gradient(90deg, 
+                var(--bg-tertiary) 0%, 
+                var(--border-color) 50%, 
+                var(--bg-tertiary) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <form class="radio-controls">
+            <input type="radio" id="on" name="status" value="on" />
+            <label for="on">On</label>
+            <input type="radio" id="off" name="status" value="off" />
+            <label for="off">Off</label>
+        </form>
+
+        <div class="container">
+            <svg
+                class="lamp"
+                viewBox="0 0 333 484"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <g class="lamp__shade shade">
+                    <ellipse
+                        class="shade__opening"
+                        cx="165"
+                        cy="220"
+                        rx="130"
+                        ry="20"
+                    />
+                    <ellipse
+                        class="shade__opening-shade"
+                        cx="165"
+                        cy="220"
+                        rx="130"
+                        ry="20"
+                        fill="url(#opening-shade)"
+                    />
+                </g>
+                <g class="lamp__base base">
+                    <path
+                        class="base__side"
+                        d="M165 464c44.183 0 80-8.954 80-20v-14h-22.869c-14.519-3.703-34.752-6-57.131-6-22.379 0-42.612 2.297-57.131 6H85v14c0 11.046 35.817 20 80 20z"
+                    />
+                    <path
+                        d="M165 464c44.183 0 80-8.954 80-20v-14h-22.869c-14.519-3.703-34.752-6-57.131-6-22.379 0-42.612 2.297-57.131 6H85v14c0 11.046 35.817 20 80 20z"
+                        fill="url(#side-shading)"
+                    />
+                    <ellipse
+                        class="base__top"
+                        cx="165"
+                        cy="430"
+                        rx="80"
+                        ry="20"
+                    />
+                    <ellipse
+                        cx="165"
+                        cy="430"
+                        rx="80"
+                        ry="20"
+                        fill="url(#base-shading)"
+                    />
+                </g>
+                <g class="lamp__post post">
+                    <path
+                        class="post__body"
+                        d="M180 142h-30v286c0 3.866 6.716 7 15 7 8.284 0 15-3.134 15-7V142z"
+                    />
+                    <path
+                        d="M180 142h-30v286c0 3.866 6.716 7 15 7 8.284 0 15-3.134 15-7V142z"
+                        fill="url(#post-shading)"
+                    />
+                </g>
+                <g class="lamp__cords cords">
+                    <path
+                        class="cord cord--rig"
+                        d="M124 187.033V347"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                    />
+                    <path
+                        class="cord cord--rig"
+                        d="M124 187.023s17.007 21.921 17.007 34.846c0 12.925-11.338 23.231-17.007 34.846-5.669 11.615-17.007 21.921-17.007 34.846 0 12.925 17.007 34.846 17.007 34.846"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                    />
+                    <path
+                        class="cord cord--rig"
+                        d="M124 187.017s-21.259 17.932-21.259 30.26c0 12.327 14.173 20.173 21.259 30.26 7.086 10.086 21.259 17.933 21.259 30.26 0 12.327-21.259 30.26-21.259 30.26"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                    />
+                    <path
+                        class="cord cord--rig"
+                        d="M124 187s29.763 8.644 29.763 20.735-19.842 13.823-29.763 20.734c-9.921 6.912-29.763 8.644-29.763 20.735S124 269.939 124 269.939"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                    />
+                    <path
+                        class="cord cord--rig"
+                        d="M124 187.029s-10.63 26.199-10.63 39.992c0 13.794 7.087 26.661 10.63 39.992 3.543 13.331 10.63 26.198 10.63 39.992 0 13.793-10.63 39.992-10.63 39.992"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                    />
+                    <path
+                        class="cord cord--rig"
+                        d="M124 187.033V347"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                    />
+                    <line
+                        class="cord cord--dummy"
+                        x1="124"
+                        y2="348"
+                        x2="124"
+                        y1="190"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                    />
+                </g>
+                <path
+                    class="lamp__light"
+                    d="M290.5 193H39L0 463.5c0 11.046 75.478 20 165.5 20s167-11.954 167-23l-42-267.5z"
+                    fill="url(#light)"
+                />
+                <g class="lamp__top top">
+                    <path
+                        class="top__body"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M164.859 0c55.229 0 100 8.954 100 20l29.859 199.06C291.529 208.451 234.609 200 164.859 200S38.189 208.451 35 219.06L64.859 20c0-11.046 44.772-20 100-20z"
+                    />
+                    <path
+                        class="top__shading"
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M164.859 0c55.229 0 100 8.954 100 20l29.859 199.06C291.529 208.451 234.609 200 164.859 200S38.189 208.451 35 219.06L64.859 20c0-11.046 44.772-20 100-20z"
+                        fill="url(#top-shading)"
+                    />
+                </g>
+                <g class="lamp__face face">
+                    <g class="lamp__mouth">
+                        <path
+                            d="M165 178c19.882 0 36-16.118 36-36h-72c0 19.882 16.118 36 36 36z"
+                            fill="#141414"
+                        />
+                        <clipPath
+                            class="lamp__feature"
+                            id="mouth"
+                            x="129"
+                            y="142"
+                            width="72"
+                            height="36"
+                        >
+                            <path
+                                d="M165 178c19.882 0 36-16.118 36-36h-72c0 19.882 16.118 36 36 36z"
+                                fill="#141414"
+                            />
+                        </clipPath>
+                        <g clip-path="url(#mouth)">
+                            <circle
+                                class="lamp__tongue"
+                                cx="179.4"
+                                cy="172.6"
+                                r="18"
+                            />
+                        </g>
+                    </g>
+                    <g class="lamp__eyes">
+                        <path
+                            class="lamp__eye lamp__stroke"
+                            d="M115 135c0-5.523-5.82-10-13-10s-13 4.477-13 10"
+                            stroke-width="4"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                        <path
+                            class="lamp__eye lamp__stroke"
+                            d="M241 135c0-5.523-5.82-10-13-10s-13 4.477-13 10"
+                            stroke-width="4"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </g>
+                </g>
+                <defs>
+                    <linearGradient
+                        id="opening-shade"
+                        x1="35"
+                        y1="220"
+                        x2="295"
+                        y2="220"
+                        gradientUnits="userSpaceOnUse"
+                    >
+                        <stop />
+                        <stop
+                            offset="1"
+                            stop-color="var(--shade)"
+                            stop-opacity="0"
+                        />
+                    </linearGradient>
+                    <linearGradient
+                        id="base-shading"
+                        x1="85"
+                        y1="444"
+                        x2="245"
+                        y2="444"
+                        gradientUnits="userSpaceOnUse"
+                    >
+                        <stop stop-color="var(--b-1)" />
+                        <stop
+                            offset="0.8"
+                            stop-color="var(--b-2)"
+                            stop-opacity="0"
+                        />
+                    </linearGradient>
+                    <linearGradient
+                        id="side-shading"
+                        x1="119"
+                        y1="430"
+                        x2="245"
+                        y2="430"
+                        gradientUnits="userSpaceOnUse"
+                    >
+                        <stop stop-color="var(--b-3)" />
+                        <stop
+                            offset="1"
+                            stop-color="var(--b-4)"
+                            stop-opacity="0"
+                        />
+                    </linearGradient>
+                    <linearGradient
+                        id="post-shading"
+                        x1="150"
+                        y1="288"
+                        x2="180"
+                        y2="288"
+                        gradientUnits="userSpaceOnUse"
+                    >
+                        <stop stop-color="var(--b-1)" />
+                        <stop
+                            offset="1"
+                            stop-color="var(--b-2)"
+                            stop-opacity="0"
+                        />
+                    </linearGradient>
+                    <linearGradient
+                        id="light"
+                        x1="165.5"
+                        y1="218.5"
+                        x2="165.5"
+                        y2="483.5"
+                        gradientUnits="userSpaceOnUse"
+                    >
+                        <stop stop-color="var(--l-1)" stop-opacity=".2" />
+                        <stop
+                            offset="1"
+                            stop-color="var(--l-2)"
+                            stop-opacity="0"
+                        />
+                    </linearGradient>
+                    <linearGradient
+                        id="top-shading"
+                        x1="56"
+                        y1="110"
+                        x2="295"
+                        y2="110"
+                        gradientUnits="userSpaceOnUse"
+                    >
+                        <stop stop-color="var(--t-1)" stop-opacity=".8" />
+                        <stop
+                            offset="1"
+                            stop-color="var(--t-2)"
+                            stop-opacity="0"
+                        />
+                    </linearGradient>
+                </defs>
+                <circle
+                    class="lamp__hit"
+                    cx="124"
+                    cy="347"
+                    r="66"
+                    fill="#C4C4C4"
+                    fill-opacity=".1"
+                />
+            </svg>
+
+            <div class="login-form">
+                <h2>Welcome Back</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter your username"
+                            required
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        />
+                    </div>
+                    <button type="submit" class="login-btn">Login</button>
+                    <div class="form-footer">
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+        <script src="https://unpkg.com/gsap@3/dist/Draggable.min.js"></script>
+        <script src="https://assets.codepen.io/16327/MorphSVGPlugin3.min.js"></script>
+        <script>
+            // Lamp-specific JavaScript
+            const {
+                gsap,
+                gsap: { registerPlugin, set, to, timeline },
+                MorphSVGPlugin,
+                Draggable,
+            } = window;
+            registerPlugin(MorphSVGPlugin);
+
+            const AUDIO = {
+                CLICK: new Audio("https://assets.codepen.io/605876/click.mp3"),
+            };
+
+            const ON = document.querySelector("#on");
+            const OFF = document.querySelector("#off");
+            const LOGIN_FORM = document.querySelector(".login-form");
+
+            let startX;
+            let startY;
+
+            const PROXY = document.createElement("div");
+
+            const CORDS = gsap.utils.toArray(".cords path");
+            const CORD_DURATION = 0.1;
+            const HIT = document.querySelector(".lamp__hit");
+            const DUMMY_CORD = document.querySelector(".cord--dummy");
+            const ENDX = DUMMY_CORD.getAttribute("x2");
+            const ENDY = DUMMY_CORD.getAttribute("y2");
+            const RESET = () => {
+                set(PROXY, {
+                    x: ENDX,
+                    y: ENDY,
+                });
+            };
+            RESET();
+
+            const STATE = {
+                ON: false,
+            };
+
+            gsap.set([".cords", HIT], {
+                x: -10,
+            });
+
+            gsap.set(".lamp__eye", {
+                rotate: 180,
+                transformOrigin: "50% 50%",
+                yPercent: 50,
+            });
+
+            const CORD_TL = timeline({
+                paused: true,
+                onStart: () => {
+                    STATE.ON = !STATE.ON;
+                    set(document.documentElement, { "--on": STATE.ON ? 1 : 0 });
+                    const hue = gsap.utils.random(0, 359);
+                    set(document.documentElement, { "--shade-hue": hue });
+
+                    const glowColor = `hsl(${hue}, 40%, 45%)`;
+                    const glowColorDark = `hsl(${hue}, 40%, 35%)`;
+                    set(document.documentElement, {
+                        "--glow-color": glowColor,
+                    });
+                    set(document.documentElement, {
+                        "--glow-color-dark": glowColorDark,
+                    });
+
+                    set(".lamp__eye", {
+                        rotate: STATE.ON ? 0 : 180,
+                    });
+
+                    set([DUMMY_CORD, HIT], { display: "none" });
+                    set(CORDS[0], { display: "block" });
+                    AUDIO.CLICK.play();
+
+                    if (STATE.ON) {
+                        ON.setAttribute("checked", true);
+                        OFF.removeAttribute("checked");
+                        LOGIN_FORM.classList.add("active");
+                    } else {
+                        ON.removeAttribute("checked");
+                        OFF.setAttribute("checked", true);
+                        LOGIN_FORM.classList.remove("active");
+                    }
+                },
+                onComplete: () => {
+                    set([DUMMY_CORD, HIT], { display: "block" });
+                    set(CORDS[0], { display: "none" });
+                    RESET();
+                },
+            });
+
+            for (let i = 1; i < CORDS.length; i++) {
+                CORD_TL.add(
+                    to(CORDS[0], {
+                        morphSVG: CORDS[i],
+                        duration: CORD_DURATION,
+                        repeat: 1,
+                        yoyo: true,
+                    })
+                );
+            }
+
+            Draggable.create(PROXY, {
+                trigger: HIT,
+                type: "x,y",
+                onPress: (e) => {
+                    startX = e.x;
+                    startY = e.y;
+                },
+                onDrag: function () {
+                    set(DUMMY_CORD, {
+                        attr: {
+                            x2: this.x,
+                            y2: Math.max(400, this.y),
+                        },
+                    });
+                },
+                onRelease: function (e) {
+                    const DISTX = Math.abs(e.x - startX);
+                    const DISTY = Math.abs(e.y - startY);
+                    const TRAVELLED = Math.sqrt(DISTX * DISTX + DISTY * DISTY);
+                    to(DUMMY_CORD, {
+                        attr: { x2: ENDX, y2: ENDY },
+                        duration: CORD_DURATION,
+                        onComplete: () => {
+                            if (TRAVELLED > 50) {
+                                CORD_TL.restart();
+                            } else {
+                                RESET();
+                            }
+                        },
+                    });
+                },
+            });
+
+            gsap.set(".lamp", { display: "block" });
+
+            // Connect the lamp login form to your existing authentication
+            document.getElementById('loginForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value.trim();
+                
+                if (username && password) {
+                    // Use your existing login function
+                    await login(username, password);
+                }
+            });
+        </script>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard-container" id="dashboardPage">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1 style="font-size: 1.5rem;">RecruitConnect</h1>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">Admin</div>
+                        <div class="user-role" id="userRole">Administrator</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-outline" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar-nav" id="sidebarNav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="candidates">
+                    <i class="fas fa-users"></i>
+                    <span class="nav-text">Candidate Management</span>
+                </a>
+                <a href="#" class="nav-item" data-section="automation">
+                    <i class="fas fa-robot"></i>
+                    <span class="nav-text">Automation</span>
+                </a>
+                <a href="#" class="nav-item" data-section="templates">
+                    <i class="fas fa-comment-alt"></i>
+                    <span class="nav-text">Message Templates</span>
+                </a>
+                <a href="#" class="nav-item" data-section="whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span class="nav-text">WhatsApp Setup</span>
+                </a>
+                <a href="#" class="nav-item" data-section="help">
+                    <i class="fas fa-question-circle"></i>
+                    <span class="nav-text">How to Use</span>
+                </a>
+                <a href="#" class="nav-item" data-section="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span class="nav-text">About</span>
+                </a>
+            </nav>
+
+            <!-- Dashboard Area -->
+            <div class="dashboard-area">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <!-- WhatsApp Setup Section -->
+                    <div class="sidebar-section">
+                        <h3 class="section-title">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp Setup
+                        </h3>
+                        
+                        <div class="whatsapp-setup-content">
+                            <div class="whatsapp-status" id="whatsappStatus" style="margin-bottom: 1rem; padding: 1rem; border-radius: var(--radius-sm); background: var(--bg-tertiary); display: none;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                    <i class="fas fa-circle" style="color: var(--accent-success); font-size: 0.8rem;"></i>
+                                    <span style="font-weight: 600; color: var(--text-primary);">WhatsApp Connected</span>
+                                </div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);" id="whatsappSessionTime"></div>
+                            </div>
+                            
+                            <button class="btn btn-success w-full" id="whatsappLoginBtn">
+                                <i class="fab fa-whatsapp"></i>Start WhatsApp Session
+                            </button>
+                            
+                            <button class="btn btn-outline w-full" id="whatsappStopBtn" style="display: none; margin-top: 0.5rem;">
+                                <i class="fas fa-stop"></i>Stop Session
+                            </button>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Send Method</label>
+                                <select class="form-input" id="sendMethod">
+                                    <option value="web">WhatsApp Web (Recommended)</option>
+                                    <option value="api">WhatsApp API (Business)</option>
+                                    <option value="app">WhatsApp App</option>
+                                </select>
+                            </div>
+
+                            <!-- WhatsApp API Configuration -->
+                            <div class="whatsapp-api-config" id="whatsappApiConfig">
+                                <div class="form-group">
+                                    <label class="form-label">API Key</label>
+                                    <input type="password" class="form-input" id="apiKey" placeholder="Enter your WhatsApp Business API Key">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">API Secret</label>
+                                    <input type="password" class="form-input" id="apiSecret" placeholder="Enter your API Secret">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number ID</label>
+                                    <input type="text" class="form-input" id="phoneNumberId" placeholder="Enter your Phone Number ID">
+                                </div>
+                                <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm); margin-top: 1rem;">
+                                    <p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 0.5rem;">
+                                        <strong>Setup Instructions:</strong>
+                                    </p>
+                                    <ol style="color: var(--text-muted); font-size: 0.75rem; padding-left: 1rem;">
+                                        <li>Get your API credentials from WhatsApp Business Manager</li>
+                                        <li>Ensure your phone number is verified</li>
+                                        <li>Set up webhook endpoints for message delivery status</li>
+                                        <li>Test with a sample message before bulk sending</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="sidebar-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-database"></i>
+                            Data Management
+                        </h3>
+                        
+                        <div class="form-group">
+                            <button class="btn btn-primary w-full" id="addCandidateBtn">
+                                <i class="fas fa-plus"></i>Add Candidate
+                            </button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="file-upload" id="fileUpload" style="border: 2px dashed var(--border-color); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer;">
+                                <i class="fas fa-file-excel" style="font-size: 2rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+                                <div style="color: var(--text-primary); margin-bottom: 0.5rem;">Upload Excel File</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">.xlsx or .xls format</div>
+                                <input type="file" id="excelFile" accept=".xlsx,.xls" hidden>
+                            </div>
+                        </div>
+                        
+                        <div class="checkbox-group" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                            <input type="checkbox" id="mergeData">
+                            <label for="mergeData" style="color: var(--text-secondary);">Merge with existing data</label>
+                        </div>
+                    </div>
+
+                    <!-- File Management -->
+                    <div class="sidebar-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-file-excel"></i>
+                            File Management
+                        </h3>
+                        
+                        <div class="form-group">
+                            <button class="btn btn-primary w-full" id="downloadDataBtn">
+                                <i class="fas fa-download"></i>Download Data
+                            </button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="uploaded-files">
+                                <h4 style="margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Uploaded Files</h4>
+                                <div id="uploadedFilesList" style="max-height: 150px; overflow-y: auto;">
+                                    <!-- Uploaded files will be listed here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message Templates -->
+                    <div class="sidebar-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-comment-alt"></i>
+                            Message Templates
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Select Template</label>
+                            <select class="form-input" id="templateSelect">
+                                <option value="">Custom Message</option>
+                            </select>
+                        </div>
+
+                        <!-- Template Preview -->
+                        <div class="template-preview" id="templatePreview" style="display: none;">
+                            <div class="template-preview-header">
+                                <span>Template Preview:</span>
+                                <button class="btn btn-sm btn-outline" onclick="useThisTemplate()">Use This Template</button>
+                            </div>
+                            <div id="templatePreviewContent"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Custom Message</label>
+                            <textarea class="form-input" id="customMessage" placeholder="Use [name], [interview_time], [company], [greeting] as placeholders..." style="min-height: 100px; resize: vertical;"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Automation Control -->
+                    <div class="sidebar-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-robot"></i>
+                            Automation Control
+                        </h3>
+                        
+                        <div class="form-group">
+                            <button class="btn btn-success w-full" id="startAutomationBtn">
+                                <i class="fas fa-play"></i>Start Automation
+                            </button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button class="btn btn-warning w-full" id="markAllPendingBtn">
+                                <i class="fas fa-clock"></i>Mark All Pending
+                            </button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button class="btn btn-danger w-full" id="clearDataBtn">
+                                <i class="fas fa-trash"></i>Clear All Data
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Dashboard Main -->
+                <main class="dashboard-main">
+                    <!-- WhatsApp Setup Section -->
+                    <div class="help-section" id="whatsappSection">
+                        <h2 class="section-title">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp Setup & Configuration
+                        </h2>
+                        <div class="help-content">
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-plug"></i>
+                                    WhatsApp Web Setup
+                                </h3>
+                                <div class="help-step-content">
+                                    <p><strong>Recommended Method:</strong> WhatsApp Web provides the most reliable connection for sending messages.</p>
+                                    <ul>
+                                        <li><strong>Step 1:</strong> Click "Start WhatsApp Session" button in the sidebar</li>
+                                        <li><strong>Step 2:</strong> A new tab will open with WhatsApp Web</li>
+                                        <li><strong>Step 3:</strong> Scan the QR code with your phone's WhatsApp</li>
+                                        <li><strong>Step 4:</strong> Keep the WhatsApp Web tab open in the background</li>
+                                        <li><strong>Step 5:</strong> Return to RecruitConnect and start sending messages</li>
+                                    </ul>
+                                    <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-sm); margin-top: 1rem;">
+                                        <p style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.5rem;">Important Notes:</p>
+                                        <ul style="color: var(--text-secondary);">
+                                            <li>Keep the WhatsApp Web tab open throughout your session</li>
+                                            <li>Don't log out of WhatsApp Web on your phone</li>
+                                            <li>Ensure stable internet connection</li>
+                                            <li>Use the same browser for WhatsApp Web and RecruitConnect</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    WhatsApp App Method
+                                </h3>
+                                <div class="help-step-content">
+                                    <p>Alternative method using WhatsApp mobile app:</p>
+                                    <ul>
+                                        <li>Select "WhatsApp App" from the Send Method dropdown</li>
+                                        <li>Click on any "Send Message" button</li>
+                                        <li>The message will open in your WhatsApp mobile app</li>
+                                        <li>You need to manually send each message</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-cogs"></i>
+                                    WhatsApp Business API
+                                </h3>
+                                <div class="help-step-content">
+                                    <p>For enterprise use with WhatsApp Business API:</p>
+                                    <ul>
+                                        <li>Requires WhatsApp Business Account approval</li>
+                                        <li>Higher message limits and automation capabilities</li>
+                                        <li>Setup required with Meta Business Manager</li>
+                                        <li>Monthly costs may apply</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    Troubleshooting
+                                </h3>
+                                <div class="help-step-content">
+                                    <p>Common issues and solutions:</p>
+                                    <ul>
+                                        <li><strong>QR Code Not Working:</strong> Refresh the WhatsApp Web page and try again</li>
+                                        <li><strong>Messages Not Sending:</strong> Ensure WhatsApp Web is properly connected</li>
+                                        <li><strong>Connection Lost:</strong> Restart the WhatsApp session</li>
+                                        <li><strong>Phone Number Issues:</strong> Verify phone numbers are in international format (+91XXXXXXXXXX)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Help Section -->
+                    <div class="help-section" id="helpSection">
+                        <h2 class="section-title">
+                            <i class="fas fa-question-circle"></i>
+                            How to Use RecruitConnect
+                        </h2>
+                        <div class="help-content">
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-user-plus"></i>
+                                    Adding Candidates
+                                </h3>
+                                <div class="help-step-content">
+                                    <p>You can add candidates in two ways:</p>
+                                    <ul>
+                                        <li><strong>Manual Entry:</strong> Click the "Add Candidate" button and fill in the details</li>
+                                        <li><strong>Excel Upload:</strong> Upload an Excel file with candidate information</li>
+                                    </ul>
+                                    <p>Required fields: Name and Phone Number</p>
+                                </div>
+                            </div>
+                            
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-comments"></i>
+                                    Sending Messages
+                                </h3>
+                                <div class="help-step-content">
+                                    <p>To send WhatsApp messages to candidates:</p>
+                                    <ul>
+                                        <li>Select a message template or create a custom message</li>
+                                        <li>Use placeholders like [name], [company], [interview_time], [greeting]</li>
+                                        <li>Choose your preferred sending method (Web, API, or App)</li>
+                                        <li>Select candidates and click "Send Message"</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-robot"></i>
+                                    Automation Features
+                                </h3>
+                                <div class="help-step-content">
+                                    <p>Automation allows you to send messages in sequence:</p>
+                                    <ul>
+                                        <li>Start automation to process candidates one by one</li>
+                                        <li>Mark messages as sent, not sent, skipped, or WhatsApp not available</li>
+                                        <li>Pause or stop automation at any time</li>
+                                        <li>Track progress with the progress bar</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-users"></i>
+                                    Candidate Management
+                                </h3>
+                                <div class="help-step-content">
+                                    <p>Manage your candidates effectively:</p>
+                                    <ul>
+                                        <li>View candidates grouped by interview time</li>
+                                        <li>Update candidate status using the dropdown menu</li>
+                                        <li>Filter candidates by status or search by name, phone, or company</li>
+                                        <li>Select multiple candidates for batch operations</li>
+                                        <li>Add notes to candidates for additional information</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-cog"></i>
+                                    Admin Features
+                                </h3>
+                                <div class="help-step-content">
+                                    <p>Administrators have access to additional features:</p>
+                                    <ul>
+                                        <li>View all users and their activities</li>
+                                        <li>Monitor system usage and performance</li>
+                                        <li>Access detailed logs and reports</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About Section -->
+                    <div class="help-section" id="aboutSection">
+                        <h2 class="section-title">
+                            <i class="fas fa-info-circle"></i>
+                            About RecruitConnect
+                        </h2>
+                        <div class="help-content">
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-rocket"></i>
+                                    Overview
+                                </h3>
+                                <div class="help-step-content">
+                                    <p>RecruitConnect is a professional WhatsApp automation platform designed for recruiting teams to streamline candidate communication.</p>
+                                    <p>Our platform helps you manage candidate interactions efficiently, send automated messages, and track communication status all in one place.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-feather"></i>
+                                    Features
+                                </h3>
+                                <div class="help-step-content">
+                                    <ul>
+                                        <li><strong>Multi-User Support:</strong> Multiple team members can use the platform simultaneously</li>
+                                        <li><strong>Candidate Management:</strong> Organize and track candidate information</li>
+                                        <li><strong>Message Templates:</strong> Create and use predefined message templates</li>
+                                        <li><strong>Automation:</strong> Automate message sending with progress tracking</li>
+                                        <li><strong>Admin Dashboard:</strong> Monitor system usage and user activities</li>
+                                        <li><strong>Notes System:</strong> Add additional information to candidates</li>
+                                        <li><strong>File Management:</strong> Track uploaded Excel files and download data</li>
+                                        <li><strong>Secure:</strong> Your data is protected with industry-standard security measures</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-shield-alt"></i>
+                                    Security & Privacy
+                                </h3>
+                                <div class="help-step-content">
+                                    <p>We take security and privacy seriously:</p>
+                                    <ul>
+                                        <li>All data is encrypted in transit and at rest</li>
+                                        <li>Role-based access control ensures users only see what they need</li>
+                                        <li>Regular security audits and updates</li>
+                                        <li>Compliance with data protection regulations</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="help-step">
+                                <h3 class="help-step-title">
+                                    <i class="fas fa-life-ring"></i>
+                                    Support
+                                </h3>
+                                <div class="help-step-content">
+                                    <p>Need help? Here's how to get support:</p>
+                                    <ul>
+                                        <li>Check the "How to Use" section for detailed instructions</li>
+                                        <li>Contact our support team at support@recruitconnect.com</li>
+                                        <li>Visit our knowledge base for tutorials and FAQs</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Panel (Visible only to admin users) -->
+                    <div class="admin-panel" id="adminPanel" style="display: none; margin-bottom: 2rem;">
+                        <div class="admin-tabs">
+                            <button class="admin-tab active" data-tab="users">Users Overview</button>
+                            <button class="admin-tab" data-tab="activities">Recent Activities</button>
+                            <button class="admin-tab" data-tab="monitoring">Live Monitoring</button>
+                        </div>
+                        
+                        <div class="admin-tab-content">
+                            <!-- Users Overview Tab -->
+                            <div class="admin-tab-pane active" id="usersTab">
+                                <div class="user-grid" id="usersGrid">
+                                    <!-- Users will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Recent Activities Tab -->
+                            <div class="admin-tab-pane" id="activitiesTab">
+                                <div class="activity-list" id="activityList">
+                                    <!-- Activities will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Live Monitoring Tab -->
+                            <div class="admin-tab-pane" id="monitoringTab">
+                                <div id="monitoringContent">
+                                    <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                                        <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                                        <h3 style="margin-bottom: 0.5rem;">Live Monitoring</h3>
+                                        <p>Real-time monitoring of all user activities and automation progress</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <button class="btn btn-sm btn-outline" onclick="toggleGroupView()">
+                            <i class="fas fa-layer-group"></i> Group View
+                        </button>
+                        <button class="btn btn-sm btn-outline" onclick="downloadData()">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="btn btn-sm btn-outline" onclick="showUploadedFiles()">
+                            <i class="fas fa-file-excel"></i> Files
+                        </button>
+                        <button class="btn btn-sm btn-outline" onclick="refreshData()">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                    </div>
+
+                    <!-- Automation Status Top -->
+                    <div class="automation-status" id="automationStatusTop" style="display: none;">
+                        <div class="automation-header">
+                            <h3 class="automation-title">
+                                <i class="fas fa-robot"></i>
+                                Automation in Progress
+                            </h3>
+                            <div class="automation-controls">
+                                <button class="btn btn-warning btn-sm" id="pauseAutomationBtn">
+                                    <i class="fas fa-pause"></i>Pause
+                                </button>
+                                <button class="btn btn-danger btn-sm" id="stopAutomationBtn">
+                                    <i class="fas fa-stop"></i>Stop
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="automation-progress">
+                            <div class="progress-info">
+                                <span id="progressText">Processing 0 of 0</span>
+                                <span id="remainingText">0 remaining</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="automation-controls">
+                            <button class="btn btn-success btn-sm" id="markSentBtn">
+                                <i class="fas fa-check"></i>Message Sent
+                            </button>
+                            <button class="btn btn-warning btn-sm" id="markNotSentBtn">
+                                <i class="fas fa-times"></i>Not Sent
+                            </button>
+                            <button class="btn btn-secondary btn-sm" id="markSkippedBtn">
+                                <i class="fas fa-forward"></i>Skip
+                            </button>
+                            <button class="btn btn-sm status-whatsapp-not-available" id="markWhatsAppNotAvailableBtn">
+                                <i class="fas fa-phone-slash"></i>WH Not Available
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-number" id="totalCandidates">0</span>
+                            <span class="stat-label">Total Candidates</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="availableCount">0</span>
+                            <span class="stat-label">Available</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="notAvailableCount">0</span>
+                            <span class="stat-label">Not Available</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="notAnsweringCount">0</span>
+                            <span class="stat-label">Not Answering</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="messageSentCount">0</span>
+                            <span class="stat-label">Messages Sent</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="whatsappNotAvailableCount">0</span>
+                            <span class="stat-label">WH Not Available</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="skippedCount">0</span>
+                            <span class="stat-label">Skipped</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="rescheduleCount">0</span>
+                            <span class="stat-label">Rescheduled</span>
+                        </div>
+                    </div>
+
+                    <!-- Candidates Section -->
+                    <section class="candidates-section" id="candidatesSection">
+                        <div class="candidates-header">
+                            <h3 class="section-title">
+                                <i class="fas fa-users"></i>
+                                Candidate Management
+                            </h3>
+                            
+                            <div class="candidates-actions">
+                                <input type="text" class="form-input" id="searchInput" placeholder="Search candidates..." style="min-width: 200px;">
+                                <select class="form-input" id="statusFilter" style="min-width: 150px;">
+                                    <option value="">All Status</option>
+                                    <option value="available">Available</option>
+                                    <option value="not_available">Not Available</option>
+                                    <option value="not_answering">Not Answering</option>
+                                    <option value="reschedule">Reschedule</option>
+                                    <option value="no_reply">No Reply</option>
+                                    <option value="skipped">Skipped</option>
+                                    <option value="whatsapp_not_available">WH Not Available</option>
+                                </select>
+                                <button class="btn btn-outline" id="selectAllBtn">
+                                    <i class="fas fa-check-square"></i>Select All
+                                </button>
+                                <button class="btn btn-danger" id="deleteSelectedBtn">
+                                    <i class="fas fa-trash"></i>Delete Selected
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Group Controls -->
+                        <div class="group-controls">
+                            <div class="group-selection">
+                                <div class="group-checkbox">
+                                    <input type="checkbox" id="selectAllGroups" onchange="toggleAllGroups(this.checked)">
+                                    <label for="selectAllGroups" style="color: var(--text-primary); font-weight: 600;">Select All Groups</label>
+                                </div>
+                                <span style="color: var(--text-secondary); font-size: 0.9rem;" id="selectedGroupsCount">0 groups selected</span>
+                            </div>
+                            
+                            <div class="group-actions">
+                                <button class="btn btn-primary btn-sm" id="sendGroupAutomationBtn">
+                                    <i class="fas fa-robot"></i>Send to Selected Groups
+                                </button>
+                                <button class="btn btn-outline btn-sm" id="toggleGroupViewBtn">
+                                    <i class="fas fa-layer-group"></i>Toggle Group View
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Candidates List -->
+                        <div class="candidates-list" id="candidatesList">
+                            <div style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                                <i class="fas fa-users" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                                <h3 style="margin-bottom: 0.5rem;">No Candidates Added</h3>
+                                <p>Add candidates manually or upload an Excel file to get started.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Automation Status Bottom -->
+                    <div class="automation-status" id="automationStatusBottom" style="display: none; margin-top: 2rem;">
+                        <div class="automation-header">
+                            <h3 class="automation-title">
+                                <i class="fas fa-robot"></i>
+                                Automation in Progress
+                            </h3>
+                            <div class="automation-controls">
+                                <button class="btn btn-warning btn-sm" id="pauseAutomationBtnBottom">
+                                    <i class="fas fa-pause"></i>Pause
+                                </button>
+                                <button class="btn btn-danger btn-sm" id="stopAutomationBtnBottom">
+                                    <i class="fas fa-stop"></i>Stop
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="automation-progress">
+                            <div class="progress-info">
+                                <span id="progressTextBottom">Processing 0 of 0</span>
+                                <span id="remainingTextBottom">0 remaining</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFillBottom" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="automation-controls">
+                            <button class="btn btn-success btn-sm" id="markSentBtnBottom">
+                                <i class="fas fa-check"></i>Message Sent
+                            </button>
+                            <button class="btn btn-warning btn-sm" id="markNotSentBtnBottom">
+                                <i class="fas fa-times"></i>Not Sent
+                            </button>
+                            <button class="btn btn-secondary btn-sm" id="markSkippedBtnBottom">
+                                <i class="fas fa-forward"></i>Skip
+                            </button>
+                            <button class="btn btn-sm status-whatsapp-not-available" id="markWhatsAppNotAvailableBtnBottom">
+                                <i class="fas fa-phone-slash"></i>WH Not Available
+                            </button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Candidate Modal -->
+    <div class="modal" id="addCandidateModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-user-plus"></i>
+                    Add Candidate
+                </h3>
+                <button class="modal-close" id="closeAddCandidateModal">&times;</button>
+            </div>
+            
+            <form id="addCandidateForm">
+                <div class="form-group">
+                    <label class="form-label">Name *</label>
+                    <input type="text" class="form-input" id="candidateName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Phone Number *</label>
+                    <input type="tel" class="form-input" id="candidatePhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Interview Time</label>
+                    <input type="text" class="form-input" id="candidateTime" placeholder="e.g., 10:00 AM">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Company</label>
+                    <input type="text" class="form-input" id="candidateCompany">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Notes</label>
+                    <textarea class="form-input" id="candidateNotes" placeholder="Add any additional notes..." style="min-height: 80px; resize: vertical;"></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                    <button type="button" class="btn btn-outline" id="cancelAddCandidate">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Candidate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    // Global state
+    let currentUser = null;
+    let candidates = [];
+    let selectedCandidates = new Set();
+    let selectedGroups = new Set();
+    let collapsedGroups = new Set();
+    let templates = [];
+    let isAutomationRunning = false;
+    let isAutomationPaused = false;
+    let currentAutomationMessage = null;
+    let whatsappSessionActive = false;
+    let activeSection = 'dashboard';
+    let groupViewEnabled = true;
+    let groupedCandidates = {};
+    let whatsappWindow = null;
+    let automationInterval = null;
+    let whatsappSessionChecker = null;
+
+    // DOM Elements
+    const elements = {
+        // Pages
+        loginPage: document.getElementById('loginPage'),
+        dashboardPage: document.getElementById('dashboardPage'),
+        
+        // Login
+        loginForm: document.getElementById('loginForm'),
+        username: document.getElementById('username'),
+        password: document.getElementById('password'),
+        
+        // User info
+        userAvatar: document.getElementById('userAvatar'),
+        userName: document.getElementById('userName'),
+        userRole: document.getElementById('userRole'),
+        logoutBtn: document.getElementById('logoutBtn'),
+        
+        // Theme
+        themeToggle: document.getElementById('themeToggle'),
+        
+        // Navigation
+        menuToggle: document.getElementById('menuToggle'),
+        sidebarNav: document.getElementById('sidebarNav'),
+        
+        // Sections
+        helpSection: document.getElementById('helpSection'),
+        aboutSection: document.getElementById('aboutSection'),
+        whatsappSection: document.getElementById('whatsappSection'),
+        candidatesSection: document.getElementById('candidatesSection'),
+        
+        // Modals
+        addCandidateModal: document.getElementById('addCandidateModal'),
+        
+        // Forms
+        addCandidateForm: document.getElementById('addCandidateForm'),
+        
+        // File upload
+        fileUpload: document.getElementById('fileUpload'),
+        excelFile: document.getElementById('excelFile'),
+        mergeData: document.getElementById('mergeData'),
+        
+        // Templates and messaging
+        templateSelect: document.getElementById('templateSelect'),
+        customMessage: document.getElementById('customMessage'),
+        sendMethod: document.getElementById('sendMethod'),
+        
+        // WhatsApp Setup
+        whatsappLoginBtn: document.getElementById('whatsappLoginBtn'),
+        whatsappStopBtn: document.getElementById('whatsappStopBtn'),
+        whatsappStatus: document.getElementById('whatsappStatus'),
+        whatsappSessionTime: document.getElementById('whatsappSessionTime'),
+        whatsappApiConfig: document.getElementById('whatsappApiConfig'),
+        apiKey: document.getElementById('apiKey'),
+        apiSecret: document.getElementById('apiSecret'),
+        phoneNumberId: document.getElementById('phoneNumberId'),
+        
+        // Buttons
+        addCandidateBtn: document.getElementById('addCandidateBtn'),
+        startAutomationBtn: document.getElementById('startAutomationBtn'),
+        markAllPendingBtn: document.getElementById('markAllPendingBtn'),
+        clearDataBtn: document.getElementById('clearDataBtn'),
+        selectAllBtn: document.getElementById('selectAllBtn'),
+        deleteSelectedBtn: document.getElementById('deleteSelectedBtn'),
+        selectAllGroups: document.getElementById('selectAllGroups'),
+        sendGroupAutomationBtn: document.getElementById('sendGroupAutomationBtn'),
+        toggleGroupViewBtn: document.getElementById('toggleGroupViewBtn'),
+        downloadDataBtn: document.getElementById('downloadDataBtn'),
+        
+        // Automation
+        automationStatusTop: document.getElementById('automationStatusTop'),
+        automationStatusBottom: document.getElementById('automationStatusBottom'),
+        progressText: document.getElementById('progressText'),
+        progressTextBottom: document.getElementById('progressTextBottom'),
+        remainingText: document.getElementById('remainingText'),
+        remainingTextBottom: document.getElementById('remainingTextBottom'),
+        progressFill: document.getElementById('progressFill'),
+        progressFillBottom: document.getElementById('progressFillBottom'),
+        markSentBtn: document.getElementById('markSentBtn'),
+        markNotSentBtn: document.getElementById('markNotSentBtn'),
+        markSkippedBtn: document.getElementById('markSkippedBtn'),
+        markWhatsAppNotAvailableBtn: document.getElementById('markWhatsAppNotAvailableBtn'),
+        pauseAutomationBtn: document.getElementById('pauseAutomationBtn'),
+        stopAutomationBtn: document.getElementById('stopAutomationBtn'),
+        markSentBtnBottom: document.getElementById('markSentBtnBottom'),
+        markNotSentBtnBottom: document.getElementById('markNotSentBtnBottom'),
+        markSkippedBtnBottom: document.getElementById('markSkippedBtnBottom'),
+        markWhatsAppNotAvailableBtnBottom: document.getElementById('markWhatsAppNotAvailableBtnBottom'),
+        pauseAutomationBtnBottom: document.getElementById('pauseAutomationBtnBottom'),
+        stopAutomationBtnBottom: document.getElementById('stopAutomationBtnBottom'),
+        
+        // Enhanced Stats
+        totalCandidates: document.getElementById('totalCandidates'),
+        availableCount: document.getElementById('availableCount'),
+        notAvailableCount: document.getElementById('notAvailableCount'),
+        notAnsweringCount: document.getElementById('notAnsweringCount'),
+        messageSentCount: document.getElementById('messageSentCount'),
+        whatsappNotAvailableCount: document.getElementById('whatsappNotAvailableCount'),
+        skippedCount: document.getElementById('skippedCount'),
+        rescheduleCount: document.getElementById('rescheduleCount'),
+        
+        // Filters and search
+        searchInput: document.getElementById('searchInput'),
+        statusFilter: document.getElementById('statusFilter'),
+        
+        // Lists
+        candidatesList: document.getElementById('candidatesList'),
+        selectedGroupsCount: document.getElementById('selectedGroupsCount'),
+        uploadedFilesList: document.getElementById('uploadedFilesList'),
+
+        // Admin Panel
+        adminPanel: document.getElementById('adminPanel')
+    };
+
+    // Initialize the application
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeApp();
+    });
+
+    async function initializeApp() {
+        await checkAuthStatus();
+        setupEventListeners();
+        setupTemplatePreview();
+        setupAdminTabs();
+        setupWhatsAppConfig();
+        setupStatusDropdowns();
+        setupNavigation();
+    }
+
+    // Navigation Functions
+    function setupNavigation() {
+        // Toggle sidebar
+        elements.menuToggle.addEventListener('click', function() {
+            elements.sidebarNav.classList.toggle('expanded');
+        });
+
+        // Handle navigation clicks
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all items
+                document.querySelectorAll('.nav-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Get the section to show
+                const section = this.getAttribute('data-section');
+                activeSection = section;
+                
+                // Show/hide sections based on selection
+                if (section === 'whatsapp') {
+                    elements.whatsappSection.classList.add('active');
+                    elements.helpSection.classList.remove('active');
+                    elements.aboutSection.classList.remove('active');
+                    elements.candidatesSection.style.display = 'none';
+                    elements.adminPanel.style.display = 'none';
+                    elements.automationStatusTop.style.display = 'none';
+                    elements.automationStatusBottom.style.display = 'none';
+                } else if (section === 'help') {
+                    elements.helpSection.classList.add('active');
+                    elements.whatsappSection.classList.remove('active');
+                    elements.aboutSection.classList.remove('active');
+                    elements.candidatesSection.style.display = 'none';
+                    elements.adminPanel.style.display = 'none';
+                    elements.automationStatusTop.style.display = 'none';
+                    elements.automationStatusBottom.style.display = 'none';
+                } else if (section === 'about') {
+                    elements.aboutSection.classList.add('active');
+                    elements.whatsappSection.classList.remove('active');
+                    elements.helpSection.classList.remove('active');
+                    elements.candidatesSection.style.display = 'none';
+                    elements.adminPanel.style.display = 'none';
+                    elements.automationStatusTop.style.display = 'none';
+                    elements.automationStatusBottom.style.display = 'none';
+                } else if (section === 'dashboard') {
+                    elements.whatsappSection.classList.remove('active');
+                    elements.helpSection.classList.remove('active');
+                    elements.aboutSection.classList.remove('active');
+                    elements.candidatesSection.style.display = 'block';
+                    elements.adminPanel.style.display = currentUser && currentUser.role === 'admin' ? 'block' : 'none';
+                } else {
+                    elements.whatsappSection.classList.remove('active');
+                    elements.helpSection.classList.remove('active');
+                    elements.aboutSection.classList.remove('active');
+                    elements.candidatesSection.style.display = 'block';
+                    elements.adminPanel.style.display = 'none';
+                }
+            });
+        });
+    }
+
+    // Authentication functions
+    async function checkAuthStatus() {
+        try {
+            const response = await fetch('/api/user', {
+                credentials: 'include'
+            });
+            
+            if (response.ok) {
+                const data = await response.json();
+                if (data.success) {
+                    currentUser = data.user;
+                    showDashboard();
+                    await loadTemplates();
+                    await loadCandidates();
+                    await loadUploadedFiles();
+                    await checkWhatsAppSessionStatus();
+                } else {
+                    showLogin();
+                }
+            } else {
+                showLogin();
+            }
+        } catch (error) {
+            showLogin();
+        }
+    }
+
+    async function login(username, password) {
+        try {
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ username, password }),
+                credentials: 'include'
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                currentUser = data.user;
+                showDashboard();
+                await loadTemplates();
+                await loadCandidates();
+                await loadUploadedFiles();
+                await checkWhatsAppSessionStatus();
+                showNotification('Login successful!', 'success');
+            } else {
+                showNotification(data.error || 'Login failed', 'error');
+            }
+        } catch (error) {
+            showNotification('Login failed: ' + error.message, 'error');
+        }
+    }
+
+    async function logout() {
+        try {
+            await stopWhatsAppSession();
+            await fetch('/api/logout', {
+                method: 'POST',
+                credentials: 'include'
+            });
+        } catch (error) {
+            console.error('Logout error:', error);
+        } finally {
+            currentUser = null;
+            candidates = [];
+            stopAutomation();
+            showLogin();
+        }
+    }
+
+    function showLogin() {
+        elements.loginPage.style.display = 'flex';
+        elements.dashboardPage.style.display = 'none';
+    }
+
+    function showDashboard() {
+        elements.loginPage.style.display = 'none';
+        elements.dashboardPage.style.display = 'block';
+        
+        // Update user info
+        elements.userName.textContent = currentUser.name;
+        elements.userRole.textContent = currentUser.role;
+        elements.userAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+        
+        // Show admin panel if user is admin
+        showAdminPanel();
+    }
+
+    // Enhanced WhatsApp Session Management
+    function setupWhatsAppConfig() {
+        // Show/hide API config based on send method
+        elements.sendMethod.addEventListener('change', function() {
+            if (this.value === 'api') {
+                elements.whatsappApiConfig.classList.add('active');
+            } else {
+                elements.whatsappApiConfig.classList.remove('active');
+            }
+        });
+
+        // WhatsApp Login Button
+        elements.whatsappLoginBtn.addEventListener('click', async function() {
+            await initializeWhatsAppSession();
+        });
+
+        // WhatsApp Stop Button
+        elements.whatsappStopBtn.addEventListener('click', async function() {
+            await stopWhatsAppSession();
+        });
+    }
+
+    async function checkWhatsAppSessionStatus() {
+        try {
+            const data = await apiCall('/api/whatsapp/session-status');
+            if (data.success && data.is_active) {
+                whatsappSessionActive = true;
+                updateWhatsAppUI(true, data.session_started);
+                startWhatsAppSessionChecker();
+            } else {
+                updateWhatsAppUI(false);
+            }
+        } catch (error) {
+            console.error('Failed to check WhatsApp session status:', error);
+            updateWhatsAppUI(false);
+        }
+    }
+
+    function updateWhatsAppUI(isActive, sessionStarted = null) {
+        if (isActive) {
+            elements.whatsappLoginBtn.style.display = 'none';
+            elements.whatsappStopBtn.style.display = 'block';
+            elements.whatsappStatus.style.display = 'block';
+            
+            if (sessionStarted) {
+                const startTime = new Date(sessionStarted);
+                const now = new Date();
+                const diffMs = now - startTime;
+                const diffMins = Math.floor(diffMs / 60000);
+                elements.whatsappSessionTime.textContent = `Active for ${diffMins} minutes`;
+            }
+            
+            elements.whatsappLoginBtn.innerHTML = '<i class="fas fa-check"></i>WhatsApp Connected';
+            elements.whatsappLoginBtn.classList.remove('btn-success');
+            elements.whatsappLoginBtn.classList.add('btn-primary');
+        } else {
+            elements.whatsappLoginBtn.style.display = 'block';
+            elements.whatsappStopBtn.style.display = 'none';
+            elements.whatsappStatus.style.display = 'none';
+            
+            elements.whatsappLoginBtn.innerHTML = '<i class="fab fa-whatsapp"></i>Start WhatsApp Session';
+            elements.whatsappLoginBtn.classList.remove('btn-primary');
+            elements.whatsappLoginBtn.classList.add('btn-success');
+        }
+    }
+
+    async function initializeWhatsAppSession() {
+        try {
+            showNotification('Starting WhatsApp session...', 'info');
+            
+            // Start session on server
+            const sessionData = await apiCall('/api/whatsapp/start-session', {
+                method: 'POST'
+            });
+            
+            if (sessionData.success) {
+                // Open WhatsApp Web in a new tab
+                whatsappWindow = window.open('https://web.whatsapp.com', '_blank', 'width=1200,height=800');
+                
+                if (!whatsappWindow) {
+                    showNotification('Please allow pop-ups for WhatsApp Web', 'error');
+                    return;
+                }
+
+                whatsappSessionActive = true;
+                updateWhatsAppUI(true, new Date().toISOString());
+                
+                showNotification('WhatsApp session started! Please complete QR code login in the new tab.', 'success');
+                
+                // Start session checker
+                startWhatsAppSessionChecker();
+                
+                // Monitor the WhatsApp window
+                monitorWhatsAppWindow();
+            }
+            
+        } catch (error) {
+            console.error('Failed to initialize WhatsApp session:', error);
+            showNotification('Failed to start WhatsApp session: ' + error.message, 'error');
+        }
+    }
+
+    async function stopWhatsAppSession() {
+        try {
+            if (whatsappWindow && !whatsappWindow.closed) {
+                whatsappWindow.close();
+            }
+            
+            const stopData = await apiCall('/api/whatsapp/stop-session', {
+                method: 'POST'
+            });
+            
+            if (stopData.success) {
+                whatsappSessionActive = false;
+                updateWhatsAppUI(false);
+                
+                if (whatsappSessionChecker) {
+                    clearInterval(whatsappSessionChecker);
+                    whatsappSessionChecker = null;
+                }
+                
+                showNotification('WhatsApp session stopped', 'info');
+            }
+        } catch (error) {
+            console.error('Failed to stop WhatsApp session:', error);
+            showNotification('Failed to stop WhatsApp session', 'error');
+        }
+    }
+
+    function startWhatsAppSessionChecker() {
+        // Check session status every 30 seconds
+        whatsappSessionChecker = setInterval(async () => {
+            try {
+                const data = await apiCall('/api/whatsapp/session-status');
+                if (data.success && data.is_active) {
+                    updateWhatsAppUI(true, data.session_started);
+                } else {
+                    whatsappSessionActive = false;
+                    updateWhatsAppUI(false);
+                    clearInterval(whatsappSessionChecker);
+                    showNotification('WhatsApp session expired', 'warning');
+                }
+            } catch (error) {
+                console.error('Failed to check WhatsApp session status:', error);
+            }
+        }, 30000);
+    }
+
+    function monitorWhatsAppWindow() {
+        const checkWindow = setInterval(() => {
+            if (whatsappWindow && whatsappWindow.closed) {
+                clearInterval(checkWindow);
+                whatsappSessionActive = false;
+                updateWhatsAppUI(false);
+                showNotification('WhatsApp Web tab was closed', 'warning');
+            }
+        }, 1000);
+    }
+
+    // File Upload Handler - FIXED
+    async function handleFileUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        if (!file.name.match(/\.(xlsx|xls)$/)) {
+            showNotification('Please upload an Excel file (.xlsx or .xls)', 'error');
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('merge', elements.mergeData.checked);
+
+        try {
+            showNotification('Uploading file...', 'info');
+            
+            const response = await fetch('/api/upload-excel', {
+                method: 'POST',
+                body: formData,
+                credentials: 'include'
+            });
+
+            const data = await response.json();
+            
+            if (data.success) {
+                showNotification(`Successfully loaded ${data.candidates_loaded || data.candidates.length} candidates`, 'success');
+                await loadCandidates();
+                await loadUploadedFiles();
+            } else {
+                showNotification(data.error || 'Upload failed', 'error');
+            }
+        } catch (error) {
+            console.error('Upload error:', error);
+            showNotification('Upload failed: ' + error.message, 'error');
+        }
+    }
+
+    // Status Dropdown Functions
+    function setupStatusDropdowns() {
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.status-dropdown')) {
+                document.querySelectorAll('.status-dropdown-menu').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+                document.querySelectorAll('.status-dropdown-toggle').forEach(toggle => {
+                    toggle.classList.remove('open');
+                });
+            }
+        });
+    }
+
+    function toggleStatusDropdown(dropdownElement) {
+        const dropdownMenu = dropdownElement.nextElementSibling;
+        const isOpen = dropdownMenu.classList.contains('show');
+        
+        // Close all other dropdowns
+        document.querySelectorAll('.status-dropdown-menu').forEach(menu => {
+            if (menu !== dropdownMenu) {
+                menu.classList.remove('show');
+            }
+        });
+        document.querySelectorAll('.status-dropdown-toggle').forEach(toggle => {
+            if (toggle !== dropdownElement) {
+                toggle.classList.remove('open');
+            }
+        });
+        
+        // Toggle current dropdown
+        dropdownElement.classList.toggle('open');
+        dropdownMenu.classList.toggle('show');
+    }
+
+    function updateCandidateStatus(candidateId, newStatus) {
+        // Update the dropdown toggle appearance
+        const dropdownToggle = document.querySelector(`[data-candidate-id="${candidateId}"] .status-dropdown-toggle`);
+        if (dropdownToggle) {
+            // Remove all status classes
+            dropdownToggle.classList.remove(
+                'status-available', 'status-not-available', 'status-not-answering',
+                'status-reschedule', 'status-no-reply', 'status-skipped',
+                'status-completed', 'status-whatsapp-not-available'
+            );
+            
+            // Add the new status class
+            dropdownToggle.classList.add(`status-${newStatus}`);
+            
+            // Update the text
+            const statusText = newStatus.split('_').map(word => 
+                word.charAt(0).toUpperCase() + word.slice(1)
+            ).join(' ');
+            dropdownToggle.innerHTML = `
+                <span>${statusText}</span>
+                <i class="fas fa-chevron-down"></i>
+            `;
+        }
+        
+        // Update local state
+        const candidate = candidates.find(c => c.id === candidateId);
+        if (candidate) {
+            candidate.status = newStatus;
+            updateStats();
+        }
+        
+        // Close the dropdown
+        const dropdownMenu = dropdownToggle.nextElementSibling;
+        dropdownToggle.classList.remove('open');
+        dropdownMenu.classList.remove('show');
+        
+        // API call to update status on server
+        apiCall('/api/update-status', {
+            method: 'POST',
+            body: JSON.stringify({
+                candidate_id: candidateId,
+                status: newStatus
+            })
+        }).catch(error => {
+            console.error('Failed to update candidate status:', error);
+        });
+    }
+
+    // Admin Panel Functions
+    function showAdminPanel() {
+        if (currentUser && currentUser.role === 'admin') {
+            elements.adminPanel.style.display = 'block';
+            loadAdminData();
+        } else {
+            elements.adminPanel.style.display = 'none';
+        }
+    }
+
+    async function loadAdminData() {
+        if (!currentUser || currentUser.role !== 'admin') return;
+        
+        try {
+            // Load users data
+            const usersResponse = await apiCall('/api/admin/users');
+            if (usersResponse.success) {
+                renderUsersGrid(usersResponse.users);
+            }
+            
+            // Load activities
+            const activitiesResponse = await apiCall('/api/admin/activities');
+            if (activitiesResponse.success) {
+                renderActivityList(activitiesResponse.activities);
+            }
+        } catch (error) {
+            console.error('Failed to load admin data:', error);
+        }
+    }
+
+    function renderUsersGrid(users) {
+        const usersGrid = document.getElementById('usersGrid');
+        if (users && users.length > 0) {
+            usersGrid.innerHTML = users.map(user => `
+                <div class="user-card">
+                    <div class="user-card-header">
+                        <h4>${user.name}</h4>
+                        <span class="user-role-badge role-${user.role}">${user.role}</span>
+                    </div>
+                    <div style="color: var(--text-secondary); margin-bottom: 1rem;">
+                        <div>ID: ${user.id}</div>
+                        <div>Candidates: ${user.candidate_count || 0}</div>
+                        ${user.last_activity ? `<div>Last Active: ${new Date(user.last_activity).toLocaleString()}</div>` : ''}
+                    </div>
+                    <button class="btn btn-outline btn-sm w-full" onclick="viewUserDetails('${user.id}')">
+                        View Details
+                    </button>
+                </div>
+            `).join('');
+        } else {
+            usersGrid.innerHTML = `
+                <div style="text-align: center; padding: 2rem; color: var(--text-muted); grid-column: 1 / -1;">
+                    <i class="fas fa-users" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <h3 style="margin-bottom: 0.5rem;">No Users Found</h3>
+                    <p>User data will appear here when available.</p>
+                </div>
+            `;
+        }
+    }
+
+    function renderActivityList(activities) {
+        const activityList = document.getElementById('activityList');
+        if (activities && activities.length > 0) {
+            activityList.innerHTML = activities.map(activity => {
+                const iconClass = getActivityIcon(activity.action);
+                return `
+                    <div class="activity-item">
+                        <div class="activity-icon ${iconClass}">
+                            <i class="fas fa-${getActivityIconName(activity.action)}"></i>
+                        </div>
+                        <div class="activity-details">
+                            <div class="activity-user">${activity.user_name} (${activity.user_id})</div>
+                            <div class="activity-action">${formatActivityAction(activity)}</div>
+                            <div class="activity-time">${new Date(activity.timestamp).toLocaleString()}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        } else {
+            activityList.innerHTML = `
+                <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                    <i class="fas fa-history" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <h3 style="margin-bottom: 0.5rem;">No Activities Found</h3>
+                    <p>Activity logs will appear here when available.</p>
+                </div>
+            `;
+        }
+    }
+
+    function getActivityIcon(action) {
+        if (action.includes('login')) return 'activity-login';
+        if (action.includes('upload')) return 'activity-upload';
+        if (action.includes('automation')) return 'activity-automation';
+        if (action.includes('message')) return 'activity-message';
+        return 'activity-login';
+    }
+
+    function getActivityIconName(action) {
+        if (action.includes('login')) return 'sign-in-alt';
+        if (action.includes('upload')) return 'file-upload';
+        if (action.includes('automation')) return 'robot';
+        if (action.includes('message')) return 'comment-alt';
+        return 'info-circle';
+    }
+
+    function formatActivityAction(activity) {
+        switch(activity.action) {
+            case 'login':
+                return 'User logged in';
+            case 'logout':
+                return 'User logged out';
+            case 'file_upload':
+                return `Uploaded file "${activity.details?.file_name}" (${activity.details?.candidates_loaded} candidates)`;
+            case 'start_automation':
+                return `Started automation (${activity.details?.queue_length} messages)`;
+            case 'automation_message_sent':
+                return `Sent message to ${activity.details?.candidate_name}`;
+            default:
+                return activity.action || 'Unknown activity';
+        }
+    }
+
+    function viewUserDetails(userId) {
+        showNotification(`Viewing details for user: ${userId}`, 'info');
+        // Implement detailed user view modal here
+    }
+
+    // Template Preview Functions
+    function setupTemplatePreview() {
+        const templateSelect = document.getElementById('templateSelect');
+        const templatePreview = document.getElementById('templatePreview');
+        
+        templateSelect.addEventListener('change', function() {
+            const templateId = parseInt(this.value);
+            if (templateId) {
+                const template = templates.find(t => t.id === templateId);
+                if (template) {
+                    document.getElementById('templatePreviewContent').textContent = template.content;
+                    templatePreview.style.display = 'block';
+                    document.getElementById('customMessage').value = '';
+                }
+            } else {
+                templatePreview.style.display = 'none';
+            }
+        });
+    }
+
+    function useThisTemplate() {
+        const templateId = parseInt(document.getElementById('templateSelect').value);
+        const template = templates.find(t => t.id === templateId);
+        if (template) {
+            document.getElementById('customMessage').value = template.content;
+            document.getElementById('templatePreview').style.display = 'none';
+            showNotification('Template applied to custom message', 'success');
+        }
+    }
+
+    // Admin tab functionality
+    function setupAdminTabs() {
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                // Hide all tab panes
+                document.querySelectorAll('.admin-tab-pane').forEach(p => p.classList.remove('active'));
+                
+                // Activate clicked tab
+                this.classList.add('active');
+                const tabName = this.getAttribute('data-tab');
+                document.getElementById(tabName + 'Tab').classList.add('active');
+            });
+        });
+    }
+
+    // API functions
+    async function apiCall(endpoint, options = {}) {
+        try {
+            const response = await fetch(endpoint, {
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                },
+                ...options
+            });
+            
+            if (response.status === 401) {
+                showLogin();
+                throw new Error('Authentication required');
+            }
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            return await response.json();
+        } catch (error) {
+            console.error('API call failed:', error);
+            showNotification('Error: ' + error.message, 'error');
+            throw error;
+        }
+    }
+
+    async function loadTemplates() {
+        try {
+            const data = await apiCall('/api/templates');
+            templates = data.templates || [];
+            populateTemplateSelect();
+        } catch (error) {
+            console.error('Failed to load templates:', error);
+            templates = [];
+        }
+    }
+
+    async function loadCandidates() {
+        try {
+            const data = await apiCall('/api/candidates');
+            if (data.success) {
+                candidates = data.candidates || [];
+                groupedCandidates = data.grouped_candidates || {};
+                renderCandidates();
+                updateStats();
+            }
+        } catch (error) {
+            console.error('Failed to load candidates:', error);
+            candidates = [];
+        }
+    }
+
+    // Template management
+    function populateTemplateSelect() {
+        elements.templateSelect.innerHTML = '<option value="">Custom Message</option>';
+        
+        templates.forEach(template => {
+            const option = document.createElement('option');
+            option.value = template.id;
+            option.textContent = template.name;
+            elements.templateSelect.appendChild(option);
+        });
+    }
+
+    // Candidate rendering with grouping
+    function renderCandidates() {
+        const filteredCandidates = filterCandidates();
+        
+        if (filteredCandidates.length === 0) {
+            elements.candidatesList.innerHTML = `
+                <div style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                    <i class="fas fa-users" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <h3 style="margin-bottom: 0.5rem;">No Candidates Found</h3>
+                    <p>Try adjusting your filters or search terms.</p>
+                </div>
+            `;
+            return;
+        }
+
+        if (groupViewEnabled) {
+            renderGroupedCandidates(filteredCandidates);
+        } else {
+            renderListCandidates(filteredCandidates);
+        }
+    }
+
+    function renderGroupedCandidates(filteredCandidates) {
+        groupedCandidates = groupCandidatesByHour(filteredCandidates);
+        let html = '';
+        
+        Object.keys(groupedCandidates).sort().forEach(hourGroup => {
+            const groupCandidates = groupedCandidates[hourGroup];
+            const groupId = `group-${hourGroup.replace(/\s+/g, '-').toLowerCase()}`;
+            const isCollapsed = collapsedGroups.has(hourGroup);
+            const isSelected = selectedGroups.has(hourGroup);
+            
+            html += `
+                <div class="candidate-group" data-group="${hourGroup}">
+                    <div class="group-header" data-group-id="${groupId}">
+                        <div class="group-title">
+                            <input type="checkbox" class="group-checkbox" ${isSelected ? 'checked' : ''} 
+                                   onchange="toggleGroupSelection('${hourGroup}', this.checked)">
+                            <span>${hourGroup}</span>
+                            <span class="group-count">${groupCandidates.length} candidates</span>
+                        </div>
+                        <div>
+                            <i class="fas fa-chevron-${isCollapsed ? 'down' : 'up'}"></i>
+                        </div>
+                    </div>
+                    <div class="group-candidates ${isCollapsed ? 'expanded' : ''}" id="${groupId}">
+                        <table class="candidates-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 30px;">
+                                        <input type="checkbox" onchange="toggleSelectAllInGroup('${hourGroup}', this.checked)">
+                                    </th>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Company</th>
+                                    <th>Interview Time</th>
+                                    <th>Status</th>
+                                    <th>Message Status</th>
+                                    <th>Notes</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${groupCandidates.map(candidate => renderCandidateRow(candidate)).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        });
+        
+        elements.candidatesList.innerHTML = html;
+        attachGroupHeaderListeners();
+        updateGroupSelectionCount();
+    }
+
+    function renderListCandidates(filteredCandidates) {
+        let html = `
+            <table class="candidates-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30px;">
+                            <input type="checkbox" onchange="toggleSelectAll(true)">
+                        </th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Company</th>
+                        <th>Interview Time</th>
+                        <th>Status</th>
+                        <th>Message Status</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${filteredCandidates.map(candidate => renderCandidateRow(candidate)).join('')}
+                </tbody>
+            </table>
+        `;
+        
+        elements.candidatesList.innerHTML = html;
+    }
+
+    function groupCandidatesByHour(candidates) {
+        const groups = {};
+        
+        candidates.forEach(candidate => {
+            const timeStr = candidate.interview_time || 'Not Specified';
+            let hourGroup = 'Not Specified';
+            
+            if (timeStr !== 'Not Specified' && timeStr !== 'Not specified') {
+                const timeMatch = timeStr.match(/(\d{1,2}):?(\d{2})?\s*(AM|PM|am|pm)?/i);
+                if (timeMatch) {
+                    let hour = parseInt(timeMatch[1]);
+                    const period = timeMatch[3] ? timeMatch[3].toUpperCase() : '';
+                    
+                    if (period === 'PM' && hour < 12) hour += 12;
+                    if (period === 'AM' && hour === 12) hour = 0;
+                    
+                    const displayHour = hour % 12 || 12;
+                    const displayPeriod = hour < 12 ? 'AM' : 'PM';
+                    hourGroup = `${displayHour} ${displayPeriod}`;
+                } else {
+                    hourGroup = 'Other Times';
+                }
+            }
+            
+            if (!groups[hourGroup]) {
+                groups[hourGroup] = [];
+            }
+            
+            groups[hourGroup].push(candidate);
+        });
+        
+        return groups;
+    }
+
+    function renderCandidateRow(candidate) {
+        const isSelected = selectedCandidates.has(candidate.id);
+        const statusOptions = [
+            { value: 'available', label: 'Available', icon: 'fas fa-check-circle' },
+            { value: 'not_available', label: 'Not Available', icon: 'fas fa-times-circle' },
+            { value: 'not_answering', label: 'Not Answering', icon: 'fas fa-phone-slash' },
+            { value: 'reschedule', label: 'Reschedule', icon: 'fas fa-calendar-alt' },
+            { value: 'no_reply', label: 'No Reply', icon: 'fas fa-comment-slash' },
+            { value: 'skipped', label: 'Skipped', icon: 'fas fa-forward' },
+            { value: 'completed', label: 'Completed', icon: 'fas fa-flag-checkered' },
+            { value: 'whatsapp_not_available', label: 'WH Not Available', icon: 'fas fa-exclamation-triangle' }
+        ];
+        
+        const currentStatus = statusOptions.find(opt => opt.value === candidate.status);
+        const statusLabel = currentStatus ? currentStatus.label : 'No Reply';
+        
+        return `
+            <tr class="candidate-row" data-candidate-id="${candidate.id}">
+                <td>
+                    <input type="checkbox" ${isSelected ? 'checked' : ''} 
+                           onchange="toggleCandidateSelection(${candidate.id}, this.checked)">
+                </td>
+                <td>
+                    <div style="font-weight: 600; color: var(--text-primary);">${escapeHtml(candidate.name)}</div>
+                </td>
+                <td>
+                    <div style="color: var(--text-secondary);">${escapeHtml(candidate.phone)}</div>
+                </td>
+                <td>
+                    <div style="color: var(--text-primary);">${escapeHtml(candidate.company)}</div>
+                </td>
+                <td>
+                    <div style="color: var(--text-secondary);">${escapeHtml(candidate.interview_time)}</div>
+                </td>
+                <td>
+                    <div class="status-dropdown">
+                        <div class="status-dropdown-toggle status-${candidate.status}" onclick="toggleStatusDropdown(this)">
+                            <span>${statusLabel}</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="status-dropdown-menu">
+                            ${statusOptions.map(option => `
+                                <div class="status-option" onclick="updateCandidateStatus(${candidate.id}, '${option.value}')">
+                                    <i class="${option.icon}"></i>
+                                    <span>${option.label}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <span class="message-status-badge message-status-${candidate.message_status}">
+                        ${getMessageStatusText(candidate.message_status)}
+                    </span>
+                </td>
+                <td>
+                    <div class="notes-cell">
+                        <div class="notes-content" onclick="editNotes(${candidate.id})">
+                            ${candidate.notes ? escapeHtml(candidate.notes.substring(0, 30) + (candidate.notes.length > 30 ? '...' : '')) : 'Click to add notes'}
+                        </div>
+                    </td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn btn-outline btn-sm" onclick="sendSingleMessage(${candidate.id})" 
+                                title="Send WhatsApp Message">
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteCandidate(${candidate.id})" 
+                                title="Delete Candidate">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }
+
+    function getMessageStatusText(status) {
+        const statusMap = {
+            'not_valid': 'Not Valid',
+            'not_sent': 'Not Sent',
+            'message_sent': 'Sent',
+            'skipped': 'Skipped',
+            'whatsapp_not_available': 'WH Not Available'
+        };
+        return statusMap[status] || status;
+    }
+
+    // Group management
+    function attachGroupHeaderListeners() {
+        document.querySelectorAll('.group-header').forEach(header => {
+            header.addEventListener('click', function(e) {
+                if (!e.target.matches('input[type="checkbox"]')) {
+                    const groupId = this.getAttribute('data-group-id');
+                    const groupElement = document.getElementById(groupId);
+                    const icon = this.querySelector('i');
+                    
+                    if (groupElement.classList.contains('expanded')) {
+                        groupElement.classList.remove('expanded');
+                        icon.className = 'fas fa-chevron-down';
+                        collapsedGroups.add(this.closest('.candidate-group').getAttribute('data-group'));
+                    } else {
+                        groupElement.classList.add('expanded');
+                        icon.className = 'fas fa-chevron-up';
+                        collapsedGroups.delete(this.closest('.candidate-group').getAttribute('data-group'));
+                    }
+                }
+            });
+        });
+    }
+
+    function toggleAllGroups(selected) {
+        const groups = Object.keys(groupedCandidates);
+        selectedGroups.clear();
+        
+        if (selected) {
+            groups.forEach(group => selectedGroups.add(group));
+        }
+        
+        updateGroupSelectionCount();
+        renderCandidates();
+    }
+
+    function toggleGroupSelection(groupName, selected) {
+        if (selected) {
+            selectedGroups.add(groupName);
+        } else {
+            selectedGroups.delete(groupName);
+        }
+        updateGroupSelectionCount();
+    }
+
+    function toggleSelectAllInGroup(groupName, selected) {
+        const filteredCandidates = filterCandidates();
+        const groupedCandidates = groupCandidatesByHour(filteredCandidates);
+        const groupCandidates = groupedCandidates[groupName] || [];
+        
+        groupCandidates.forEach(candidate => {
+            if (selected) {
+                selectedCandidates.add(candidate.id);
+            } else {
+                selectedCandidates.delete(candidate.id);
+            }
+        });
+        
+        renderCandidates();
+    }
+
+    function updateGroupSelectionCount() {
+        const count = selectedGroups.size;
+        elements.selectedGroupsCount.textContent = `${count} group${count !== 1 ? 's' : ''} selected`;
+        elements.selectAllGroups.checked = count > 0 && count === Object.keys(groupedCandidates).length;
+    }
+
+    // Selection management
+    function toggleCandidateSelection(candidateId, selected) {
+        if (selected) {
+            selectedCandidates.add(candidateId);
+        } else {
+            selectedCandidates.delete(candidateId);
+        }
+    }
+
+    function toggleSelectAll(selected) {
+        const filteredCandidates = filterCandidates();
+        
+        if (selected) {
+            filteredCandidates.forEach(candidate => {
+                selectedCandidates.add(candidate.id);
+            });
+        } else {
+            filteredCandidates.forEach(candidate => {
+                selectedCandidates.delete(candidate.id);
+            });
+        }
+        
+        renderCandidates();
+    }
+
+    // Filtering
+    function filterCandidates() {
+        const searchTerm = elements.searchInput.value.toLowerCase();
+        const statusFilter = elements.statusFilter.value;
+        
+        return candidates.filter(candidate => {
+            const matchesSearch = !searchTerm || 
+                candidate.name.toLowerCase().includes(searchTerm) ||
+                candidate.phone.toLowerCase().includes(searchTerm) ||
+                candidate.company.toLowerCase().includes(searchTerm) ||
+                candidate.interview_time.toLowerCase().includes(searchTerm);
+            
+            const matchesStatus = !statusFilter || candidate.status === statusFilter;
+            
+            return matchesSearch && matchesStatus;
+        });
+    }
+
+    // Enhanced Stats
+    function updateStats() {
+        elements.totalCandidates.textContent = candidates.length;
+        
+        const statusCounts = {
+            available: 0,
+            not_available: 0,
+            not_answering: 0,
+            reschedule: 0,
+            no_reply: 0,
+            skipped: 0,
+            completed: 0,
+            whatsapp_not_available: 0
+        };
+        
+        const messageStatusCounts = {
+            message_sent: 0,
+            whatsapp_not_available: 0,
+            skipped: 0
+        };
+        
+        candidates.forEach(candidate => {
+            statusCounts[candidate.status] = (statusCounts[candidate.status] || 0) + 1;
+            messageStatusCounts[candidate.message_status] = (messageStatusCounts[candidate.message_status] || 0) + 1;
+        });
+        
+        elements.availableCount.textContent = statusCounts.available;
+        elements.notAvailableCount.textContent = statusCounts.not_available;
+        elements.notAnsweringCount.textContent = statusCounts.not_answering;
+        elements.rescheduleCount.textContent = statusCounts.reschedule;
+        elements.messageSentCount.textContent = messageStatusCounts.message_sent;
+        elements.whatsappNotAvailableCount.textContent = messageStatusCounts.whatsapp_not_available;
+        elements.skippedCount.textContent = messageStatusCounts.skipped;
+    }
+
+    // Notes functionality
+    function editNotes(candidateId) {
+        const candidate = candidates.find(c => c.id === candidateId);
+        if (!candidate) return;
+        
+        const currentNotes = candidate.notes || '';
+        const newNotes = prompt('Enter notes for candidate:', currentNotes);
+        
+        if (newNotes !== null) {
+            updateCandidateNotes(candidateId, newNotes);
+        }
+    }
+
+    async function updateCandidateNotes(candidateId, notes) {
+        try {
+            console.log(`Updating notes for candidate ${candidateId}:`, notes);
+            
+            const data = await apiCall('/api/update-notes', {
+                method: 'POST',
+                body: JSON.stringify({
+                    candidate_id: candidateId,
+                    notes: notes
+                })
+            });
+            
+            if (data.success) {
+                // Update local state
+                const candidateIndex = candidates.findIndex(c => c.id === candidateId);
+                if (candidateIndex !== -1) {
+                    candidates[candidateIndex].notes = notes;
+                }
+                renderCandidates();
+                showNotification('Notes updated successfully', 'success');
+            }
+        } catch (error) {
+            console.error('Failed to update notes:', error);
+            showNotification('Failed to update notes', 'error');
+        }
+    }
+
+    // File management
+    async function loadUploadedFiles() {
+        try {
+            const data = await apiCall('/api/uploaded-files');
+            if (data.success) {
+                renderUploadedFiles(data.files);
+            }
+        } catch (error) {
+            console.error('Failed to load uploaded files:', error);
+        }
+    }
+
+    function renderUploadedFiles(files) {
+        const filesList = document.getElementById('uploadedFilesList');
+        
+        if (files.length === 0) {
+            filesList.innerHTML = '<div style="color: var(--text-muted); font-size: 0.8rem; padding: 0.5rem;">No files uploaded</div>';
+            return;
+        }
+        
+        filesList.innerHTML = files.map(file => `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid var(--border-color);">
+                <div style="flex: 1;">
+                    <div style="font-size: 0.8rem; color: var(--text-primary);">${file.filename}</div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">${new Date(file.upload_time).toLocaleString()}</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Download functionality
+    async function downloadData() {
+        try {
+            const response = await fetch('/api/download-data', {
+                credentials: 'include'
+            });
+            
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                
+                // Get filename from content-disposition header or use default
+                const contentDisposition = response.headers.get('content-disposition');
+                let filename = 'candidates_data.xlsx';
+                
+                if (contentDisposition) {
+                    const filenameMatch = contentDisposition.match(/filename="?(.+)"?/);
+                    if (filenameMatch) {
+                        filename = filenameMatch[1];
+                    }
+                }
+                
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                
+                showNotification('Data downloaded successfully', 'success');
+            } else {
+                throw new Error('Download failed');
+            }
+        } catch (error) {
+            console.error('Download error:', error);
+            showNotification('Failed to download data', 'error');
+        }
+    }
+
+    // Group view toggle
+    function toggleGroupView() {
+        groupViewEnabled = !groupViewEnabled;
+        renderCandidates();
+        
+        const button = document.querySelector('[onclick="toggleGroupView()"]');
+        if (button) {
+            button.innerHTML = groupViewEnabled ? 
+                '<i class="fas fa-layer-group"></i> Group View' : 
+                '<i class="fas fa-list"></i> List View';
+        }
+        
+        showNotification(groupViewEnabled ? 'Group view enabled' : 'List view enabled', 'info');
+    }
+
+    // Refresh data
+    function refreshData() {
+        loadCandidates();
+        loadUploadedFiles();
+        showNotification('Data refreshed', 'success');
+    }
+
+    // Show uploaded files modal
+    function showUploadedFiles() {
+        loadUploadedFiles();
+        showNotification('Loaded uploaded files', 'info');
+    }
+
+    // Event listeners
+    function setupEventListeners() {
+        // Login form
+        elements.loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = elements.username.value.trim();
+            const password = elements.password.value.trim();
+            
+            if (username && password) {
+                await login(username, password);
+            }
+        });
+        
+        // Logout
+        elements.logoutBtn.addEventListener('click', logout);
+        
+        // Theme toggle
+        elements.themeToggle.addEventListener('click', toggleTheme);
+        
+        // File upload - FIXED
+        elements.fileUpload.addEventListener('click', () => elements.excelFile.click());
+        elements.excelFile.addEventListener('change', handleFileUpload);
+        
+        // Modals
+        elements.addCandidateBtn.addEventListener('click', () => showModal(elements.addCandidateModal));
+        document.getElementById('closeAddCandidateModal').addEventListener('click', () => hideModal(elements.addCandidateModal));
+        document.getElementById('cancelAddCandidate').addEventListener('click', () => hideModal(elements.addCandidateModal));
+        
+        // Forms
+        elements.addCandidateForm.addEventListener('submit', handleAddCandidate);
+        
+        // Selection controls
+        elements.selectAllBtn.addEventListener('click', () => toggleSelectAll(true));
+        elements.deleteSelectedBtn.addEventListener('click', handleDeleteSelected);
+        elements.selectAllGroups.addEventListener('change', (e) => {
+            toggleAllGroups(e.target.checked);
+        });
+        
+        // Group automation
+        elements.sendGroupAutomationBtn.addEventListener('click', handleGroupAutomation);
+        
+        // Group view toggle
+        elements.toggleGroupViewBtn.addEventListener('click', toggleGroupView);
+        
+        // Download button
+        elements.downloadDataBtn.addEventListener('click', downloadData);
+        
+        // Filters and search
+        elements.searchInput.addEventListener('input', debounce(renderCandidates, 300));
+        elements.statusFilter.addEventListener('change', renderCandidates);
+        
+        // Quick actions
+        elements.startAutomationBtn.addEventListener('click', startAutomation);
+        elements.markAllPendingBtn.addEventListener('click', handleMarkAllPending);
+        elements.clearDataBtn.addEventListener('click', handleClearData);
+        
+        // Automation controls
+        setupAutomationEventListeners();
+    }
+
+    function setupAutomationEventListeners() {
+        // Top controls
+        elements.markSentBtn.addEventListener('click', () => markCurrentMessage('sent'));
+        elements.markNotSentBtn.addEventListener('click', () => markCurrentMessage('not_sent'));
+        elements.markSkippedBtn.addEventListener('click', () => markCurrentMessage('skipped'));
+        elements.markWhatsAppNotAvailableBtn.addEventListener('click', () => markCurrentMessage('whatsapp_not_available'));
+        elements.pauseAutomationBtn.addEventListener('click', togglePauseAutomation);
+        elements.stopAutomationBtn.addEventListener('click', stopAutomation);
+        
+        // Bottom controls
+        elements.markSentBtnBottom.addEventListener('click', () => markCurrentMessage('sent'));
+        elements.markNotSentBtnBottom.addEventListener('click', () => markCurrentMessage('not_sent'));
+        elements.markSkippedBtnBottom.addEventListener('click', () => markCurrentMessage('skipped'));
+        elements.markWhatsAppNotAvailableBtnBottom.addEventListener('click', () => markCurrentMessage('whatsapp_not_available'));
+        elements.pauseAutomationBtnBottom.addEventListener('click', togglePauseAutomation);
+        elements.stopAutomationBtnBottom.addEventListener('click', stopAutomation);
+    }
+
+    // Modal functions
+    function showModal(modal) {
+        modal.classList.add('active');
+    }
+
+    function hideModal(modal) {
+        modal.classList.remove('active');
+    }
+
+    // Candidate management
+    async function handleAddCandidate(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('candidateName').value.trim();
+        const phone = document.getElementById('candidatePhone').value.trim();
+        const interviewTime = document.getElementById('candidateTime').value.trim();
+        const company = document.getElementById('candidateCompany').value.trim();
+        const notes = document.getElementById('candidateNotes').value.trim();
+        
+        if (!name || !phone) {
+            showNotification('Name and phone number are required', 'error');
+            return;
+        }
+        
+        const candidateData = [{
+            name,
+            phone,
+            interview_time: interviewTime,
+            company,
+            notes
+        }];
+        
+        try {
+            const data = await apiCall('/api/add-candidates', {
+                method: 'POST',
+                body: JSON.stringify({ candidates: candidateData })
+            });
+            
+            if (data.success) {
+                candidates = data.candidates;
+                renderCandidates();
+                updateStats();
+                showNotification('Candidate added successfully', 'success');
+                hideModal(elements.addCandidateModal);
+                elements.addCandidateForm.reset();
+            }
+        } catch (error) {
+            console.error('Failed to add candidate:', error);
+        }
+    }
+
+    async function deleteCandidate(candidateId) {
+        if (confirm('Are you sure you want to delete this candidate?')) {
+            try {
+                const data = await apiCall('/api/delete-candidates', {
+                    method: 'POST',
+                    body: JSON.stringify({ candidate_ids: [candidateId] })
+                });
+                
+                if (data.success) {
+                    candidates = candidates.filter(c => c.id !== candidateId);
+                    selectedCandidates.delete(candidateId);
+                    renderCandidates();
+                    updateStats();
+                    showNotification('Candidate deleted successfully', 'success');
+                }
+            } catch (error) {
+                console.error('Failed to delete candidate:', error);
+            }
+        }
+    }
+
+    async function handleDeleteSelected() {
+        if (selectedCandidates.size === 0) {
+            showNotification('No candidates selected', 'warning');
+            return;
+        }
+        
+        if (confirm(`Are you sure you want to delete ${selectedCandidates.size} candidate(s)?`)) {
+            try {
+                const data = await apiCall('/api/delete-candidates', {
+                    method: 'POST',
+                    body: JSON.stringify({ candidate_ids: Array.from(selectedCandidates) })
+                });
+                
+                if (data.success) {
+                    candidates = data.candidates;
+                    selectedCandidates.clear();
+                    renderCandidates();
+                    updateStats();
+                    showNotification(`${selectedCandidates.size} candidates deleted successfully`, 'success');
+                }
+            } catch (error) {
+                console.error('Failed to delete candidates:', error);
+            }
+        }
+    }
+
+    // Group automation
+    async function handleGroupAutomation() {
+        if (selectedGroups.size === 0) {
+            showNotification('Please select at least one group', 'warning');
+            return;
+        }
+        
+        const filteredCandidates = filterCandidates();
+        const groupedCandidates = groupCandidatesByHour(filteredCandidates);
+        const groupCandidates = [];
+        
+        selectedGroups.forEach(groupName => {
+            if (groupedCandidates[groupName]) {
+                groupCandidates.push(...groupedCandidates[groupName]);
+            }
+        });
+        
+        if (groupCandidates.length === 0) {
+            showNotification('No candidates found in selected groups', 'warning');
+            return;
+        }
+        
+        const candidateIds = groupCandidates.map(c => c.id);
+        await startAutomationWithCandidates(candidateIds);
+    }
+
+    async function startAutomationWithCandidates(candidateIds) {
+        const templateId = parseInt(elements.templateSelect.value) || null;
+        const customMessage = elements.customMessage.value.trim();
+        const sendMethod = elements.sendMethod.value;
+        
+        if (!templateId && !customMessage) {
+            showNotification('Please select a template or enter a custom message', 'error');
+            return;
+        }
+        
+        if (sendMethod === 'web' && !whatsappSessionActive) {
+            showNotification('Please initialize WhatsApp session first', 'error');
+            return;
+        }
+        
+        try {
+            const data = await apiCall('/api/start-automation', {
+                method: 'POST',
+                body: JSON.stringify({
+                    template_id: templateId,
+                    custom_message: customMessage,
+                    candidate_ids: candidateIds,
+                    send_method: sendMethod
+                })
+            });
+            
+            if (data.success) {
+                showNotification(`Started automation for ${candidateIds.length} candidates`, 'success');
+                startAutomationFlow();
+            }
+        } catch (error) {
+            console.error('Failed to start automation:', error);
+        }
+    }
+
+    // Automation functions
+    async function startAutomation() {
+        const candidateIds = selectedCandidates.size > 0 ? Array.from(selectedCandidates) : [];
+        await startAutomationWithCandidates(candidateIds);
+    }
+
+    async function startAutomationFlow() {
+        isAutomationRunning = true;
+        isAutomationPaused = false;
+        
+        elements.automationStatusTop.style.display = 'block';
+        elements.automationStatusBottom.style.display = 'block';
+        
+        // Start automation process
+        automationInterval = setInterval(async () => {
+            if (!isAutomationRunning || isAutomationPaused) return;
+            
+            try {
+                const statusData = await apiCall('/api/get-automation-status');
+                if (statusData.success && statusData.is_running) {
+                    if (!statusData.current_message) {
+                        // Get next message if no current message
+                        await processNextMessage();
+                    } else {
+                        // Update progress for current message
+                        updateAutomationProgress(
+                            statusData.current_index,
+                            statusData.remaining,
+                            statusData.total_messages
+                        );
+                    }
+                } else {
+                    // Automation completed or stopped
+                    stopAutomation();
+                    showNotification('Automation completed successfully', 'success');
+                }
+            } catch (error) {
+                console.error('Failed to check automation status:', error);
+            }
+        }, 2000);
+        
+        // Start with first message
+        await processNextMessage();
+    }
+
+    async function processNextMessage() {
+        if (!isAutomationRunning || isAutomationPaused) return;
+        
+        try {
+            const data = await apiCall('/api/get-next-message');
+            
+            if (data.success) {
+                currentAutomationMessage = data.message;
+                updateAutomationProgress(data.current_index, data.remaining, data.total);
+                
+                if (elements.sendMethod.value === 'web' && whatsappSessionActive) {
+                    // Use single-tab approach
+                    await sendSingleTabMessage(currentAutomationMessage.phone, currentAutomationMessage.message);
+                } else {
+                    // Open WhatsApp URL in new tab
+                    window.open(currentAutomationMessage.url, '_blank');
+                }
+            } else {
+                // No more messages
+                stopAutomation();
+                showNotification('Automation completed successfully', 'success');
+            }
+        } catch (error) {
+            console.error('Failed to get next message:', error);
+            stopAutomation();
+        }
+    }
+
+    async function markCurrentMessage(action) {
+        if (!currentAutomationMessage) return;
+        
+        let endpoint;
+        switch (action) {
+            case 'sent':
+                endpoint = '/api/mark-sent';
+                break;
+            case 'not_sent':
+                endpoint = '/api/mark-not-sent';
+                break;
+            case 'skipped':
+                endpoint = '/api/mark-skipped';
+                break;
+            case 'whatsapp_not_available':
+                endpoint = '/api/mark-whatsapp-not-available';
+                break;
+            default:
+                return;
+        }
+        
+        try {
+            await apiCall(endpoint, { method: 'POST' });
+            currentAutomationMessage = null;
+            // Continue to next message after a short delay
+            setTimeout(() => {
+                if (isAutomationRunning && !isAutomationPaused) {
+                    processNextMessage();
+                }
+            }, 1000);
+        } catch (error) {
+            console.error(`Failed to mark message as ${action}:`, error);
+        }
+    }
+
+    async function togglePauseAutomation() {
+        if (isAutomationPaused) {
+            await apiCall('/api/resume-automation', { method: 'POST' });
+            isAutomationPaused = false;
+            showNotification('Automation resumed', 'success');
+            await processNextMessage();
+        } else {
+            await apiCall('/api/pause-automation', { method: 'POST' });
+            isAutomationPaused = true;
+            showNotification('Automation paused', 'warning');
+        }
+    }
+
+    async function stopAutomation() {
+        try {
+            await apiCall('/api/stop-automation', { method: 'POST' });
+            isAutomationRunning = false;
+            isAutomationPaused = false;
+            currentAutomationMessage = null;
+            
+            if (automationInterval) {
+                clearInterval(automationInterval);
+                automationInterval = null;
+            }
+            
+            elements.automationStatusTop.style.display = 'none';
+            elements.automationStatusBottom.style.display = 'none';
+            
+            showNotification('Automation stopped', 'info');
+        } catch (error) {
+            console.error('Failed to stop automation:', error);
+        }
+    }
+
+    function updateAutomationProgress(current, remaining, total) {
+        const progress = ((current + 1) / total) * 100;
+        
+        elements.progressText.textContent = `Processing ${current + 1} of ${total}`;
+        elements.progressTextBottom.textContent = `Processing ${current + 1} of ${total}`;
+        elements.remainingText.textContent = `${remaining} remaining`;
+        elements.remainingTextBottom.textContent = `${remaining} remaining`;
+        elements.progressFill.style.width = `${progress}%`;
+        elements.progressFillBottom.style.width = `${progress}%`;
+    }
+
+    // Quick actions
+    async function handleMarkAllPending() {
+        try {
+            const data = await apiCall('/api/mark-all-pending', { method: 'POST' });
+            if (data.success) {
+                candidates.forEach(candidate => {
+                    candidate.status = 'no_reply';
+                });
+                renderCandidates();
+                updateStats();
+                showNotification('All candidates marked as pending', 'success');
+            }
+        } catch (error) {
+            console.error('Failed to mark all as pending:', error);
+        }
+    }
+
+    async function handleClearData() {
+        if (confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
+            try {
+                const data = await apiCall('/api/clear-data', { method: 'POST' });
+                if (data.success) {
+                    candidates = [];
+                    selectedCandidates.clear();
+                    selectedGroups.clear();
+                    renderCandidates();
+                    updateStats();
+                    showNotification('All data cleared successfully', 'success');
+                }
+            } catch (error) {
+                console.error('Failed to clear data:', error);
+            }
+        }
+    }
+
+    // Single message sending
+    async function sendSingleMessage(candidateId) {
+        const templateId = parseInt(elements.templateSelect.value) || null;
+        const customMessage = elements.customMessage.value.trim();
+        const sendMethod = elements.sendMethod.value;
+        const candidate = candidates.find(c => c.id === candidateId);
+        
+        if (!candidate) {
+            showNotification('Candidate not found', 'error');
+            return;
+        }
+        
+        if (!templateId && !customMessage) {
+            showNotification('Please select a template or enter a custom message', 'error');
+            return;
+        }
+        
+        try {
+            let success = false;
+            
+            if (sendMethod === 'web' && whatsappSessionActive) {
+                // Use enhanced single-tab approach
+                const message = templateId ? 
+                    generateMessageFromTemplate(templateId, candidate) : 
+                    generateCustomMessage(customMessage, candidate);
+                
+                success = await sendSingleTabMessage(candidate.phone, message);
+            } else {
+                // Use traditional multi-tab approach
+                const data = await apiCall('/api/send-messages', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        template_id: templateId,
+                        custom_message: customMessage,
+                        candidate_ids: [candidateId],
+                        send_method: sendMethod
+                    })
+                });
+                
+                if (data.success && data.urls.length > 0) {
+                    const url = data.urls[0].url;
+                    window.open(url, '_blank');
+                    success = true;
+                }
+            }
+            
+            if (success) {
+                // Update message status
+                await updateMessageStatus(candidateId, 'message_sent');
+                showNotification('Message sent successfully', 'success');
+            }
+        } catch (error) {
+            console.error('Failed to send message:', error);
+            showNotification('Failed to send message: ' + error.message, 'error');
+        }
+    }
+
+    function generateMessageFromTemplate(templateId, candidate) {
+        const template = templates.find(t => t.id === templateId);
+        if (!template) return "Template not found";
+        
+        const currentHour = new Date().getHours();
+        let greeting = "Morning";
+        if (currentHour < 12) greeting = "Morning";
+        else if (currentHour < 17) greeting = "Afternoon";
+        else greeting = "Evening";
+        
+        return template.content
+            .replace('[name]', candidate.name)
+            .replace('[greeting]', greeting)
+            .replace('[interview_time]', candidate.interview_time)
+            .replace('[company]', candidate.company);
+    }
+
+    function generateCustomMessage(customMessage, candidate) {
+        const currentHour = new Date().getHours();
+        let greeting = "Morning";
+        if (currentHour < 12) greeting = "Morning";
+        else if (currentHour < 17) greeting = "Afternoon";
+        else greeting = "Evening";
+        
+        return customMessage
+            .replace('[name]', candidate.name)
+            .replace('[interview_time]', candidate.interview_time)
+            .replace('[company]', candidate.company)
+            .replace('[greeting]', greeting);
+    }
+
+    async function sendSingleTabMessage(phoneNumber, message) {
+        if (!whatsappSessionActive) {
+            showNotification('Please initialize WhatsApp session first', 'error');
+            return false;
+        }
+
+        try {
+            // Generate WhatsApp URL
+            const cleanPhone = phoneNumber.replace('+', '').replace(' ', '').replace('-', '');
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://web.whatsapp.com/send?phone=${cleanPhone}&text=${encodedMessage}`;
+            
+            // Use the existing WhatsApp Web tab
+            if (whatsappWindow && !whatsappWindow.closed) {
+                whatsappWindow.location.href = whatsappUrl;
+                whatsappWindow.focus();
+                
+                showNotification(`Opened WhatsApp for ${phoneNumber}. Please send the message manually.`, 'info');
+                return true;
+            } else {
+                // If window is closed, open a new one
+                whatsappWindow = window.open(whatsappUrl, '_blank', 'width=1200,height=800');
+                if (whatsappWindow) {
+                    showNotification(`Opened new WhatsApp tab for ${phoneNumber}. Please send the message manually.`, 'info');
+                    return true;
+                } else {
+                    showNotification('Failed to open WhatsApp. Please check pop-up blocker.', 'error');
+                    return false;
+                }
+            }
+        } catch (error) {
+            console.error('Failed to send message via single tab:', error);
+            showNotification('Failed to open WhatsApp: ' + error.message, 'error');
+            return false;
+        }
+    }
+
+    // API calls for updates
+    async function updateMessageStatus(candidateId, newStatus) {
+        try {
+            await apiCall('/api/update-message-status', {
+                method: 'POST',
+                body: JSON.stringify({
+                    candidate_id: candidateId,
+                    status: newStatus
+                })
+            });
+            
+            // Update local state
+            const candidate = candidates.find(c => c.id === candidateId);
+            if (candidate) {
+                candidate.message_status = newStatus;
+                updateStats();
+            }
+        } catch (error) {
+            console.error('Failed to update message status:', error);
+        }
+    }
+
+    // Theme management
+    function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        elements.themeToggle.innerHTML = newTheme === 'light' ? 
+            '<i class="fas fa-moon"></i>' : 
+            '<i class="fas fa-sun"></i>';
+        
+        localStorage.setItem('theme', newTheme);
+    }
+
+    // Load saved theme
+    function loadTheme() {
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        elements.themeToggle.innerHTML = savedTheme === 'light' ? 
+            '<i class="fas fa-moon"></i>' : 
+            '<i class="fas fa-sun"></i>';
+    }
+
+    // Utility functions
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    function showNotification(message, type = 'info') {
+        // Simple notification implementation
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            max-width: 400px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: var(--blur);
+        `;
+        
+        const backgroundColor = type === 'error' ? 'var(--accent-danger)' : 
+                            type === 'success' ? 'var(--accent-success)' : 
+                            type === 'warning' ? 'var(--accent-warning)' : 'var(--accent-primary)';
+        
+        notification.style.background = backgroundColor;
+        notification.textContent = message;
+        
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 300);
+        }, 3000);
+    }
+
+    // Add CSS for notifications
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Initialize theme
+    loadTheme();
+</script>
+</body>
+</html>

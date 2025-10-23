@@ -1,0 +1,11 @@
+flask==2.3.3
+flask-cors==4.0.0
+pandas==2.0.3
+openpyxl==3.1.2
+python-dotenv==1.0.0
+twilio==8.10.0
+werkzeug==2.3.7
+xlrd==2.0.1
+flasksession
+gunicorn==21.2.0
+Werkzeug==2.3.7
